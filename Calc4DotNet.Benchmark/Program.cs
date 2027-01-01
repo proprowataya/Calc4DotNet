@@ -1,54 +1,136 @@
+using System.Numerics;
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Environments;
+using BenchmarkDotNet.Filters;
+using BenchmarkDotNet.Jobs;
+using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using Calc4DotNet.Core;
 using Calc4DotNet.Core.Evaluation;
 using Calc4DotNet.Core.Execution;
+using Calc4DotNet.Core.ILCompilation;
 using Calc4DotNet.Core.Operators;
 using Calc4DotNet.Core.Optimization;
 using Calc4DotNet.Core.SyntaxAnalysis;
+using Perfolizer.Horology;
 
 namespace Calc4DotNet.Benchmark;
 
-using NumberType = Int32;
-
-public class Program
+internal static class Program
 {
-    public static string[] Sources =>
+    static void Main(string[] args)
+    {
+        // Start with an empty configuration to register custom columns before the defaults.
+        // BenchmarkDotNet uses the first registered column with a given identifier.
+        var config = ManualConfig.CreateEmpty();
+        config.AddColumnProvider(new FixedPrecisionColumnProvider());
+        config.Add(DefaultConfig.Instance);
+        config.WithSummaryStyle(SummaryStyle.Default.WithTimeUnit(TimeUnit.Microsecond));
+        config.AddFilter(new SimpleFilter(benchmark => !ShouldSkip(benchmark)));
+
+        BenchmarkRunner.Run([typeof(JitBenchmark<Int32>), typeof(JitBenchmark<Int64>),
+                             typeof(NativeAotBenchmark<Int32>), typeof(NativeAotBenchmark<Int64>)], config, args);
+
+        static bool ShouldSkip(BenchmarkCase benchmark)
+        {
+            var name = benchmark.Descriptor.WorkloadMethod.Name;
+            var parameters = benchmark.Parameters.Items;
+
+            // Skip interpreted execution of the self-hosted program because it takes too long to benchmark.
+            return name is nameof(BenchmarkBase<>.RunInterpreted)
+                && parameters.Any(p => p.Value is BenchmarkSource { Name: BenchmarkSource.SelfHostedName });
+        }
+    }
+}
+
+public abstract class BenchmarkBase<TNumber>
+    where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
+{
+    protected enum CompilationMode
+    {
+        // Interpret the program without compiling it.
+        Disabled,
+
+        // Compile the entire module before execution.
+        Eager,
+    }
+
+    public static BenchmarkSource[] Sources =>
     [
-        "D[fib|n|n<=1?n?(n-1){fib}+(n-2){fib}] 30{fib}",
-        "D[fib|n|n<=1?n?(n-1){fib}+(n-2){fib}] 34{fib}",
-        "D[fib|n|n<=1?n?(n-1){fib}+(n-2){fib}] 38{fib}",
-        "D[fib|n|10S(n<=1?n?((n-1){fib}+(n-2){fib}))S] 30{fib} L",
-        "D[count|n,acc|n==0?{acc}?(n-1){count}({acc}+1)] 50000000{count}0",
-        "D[tarai|x,y,z|x <= y ? y ? (((x - 1){tarai}y{tarai}z){tarai}((y - 1){tarai}z{tarai}x){tarai}((z - 1){tarai}x{tarai}y))] 18{tarai}12{tarai}5",
+        new("Arithmetic", "1+2"),
+        new("Identity", "D[id|x|x] 7{id}"),
+        new("Fibonacci38", "D[fib|n|n<=1?n?(n-1){fib}+(n-2){fib}] 38{fib}"),
+        new("Count1000", "D[count|n,acc|n==0?{acc}?(n-1){count}({acc}+1)] 1000{count}0"),
+        new("Count1000000", "D[count|n,acc|n==0?{acc}?(n-1){count}({acc}+1)] 1000000{count}0"),
+        new("Tarai18_12_5", "D[tarai|x,y,z|x <= y ? y ? (((x - 1){tarai}y{tarai}z){tarai}((y - 1){tarai}z{tarai}x){tarai}((z - 1){tarai}x{tarai}y))] 18{tarai}12{tarai}5"),
+        new(BenchmarkSource.SelfHostedName,
+            SelfHostedProgram.Code,
+            SelfHostedProgram.Code + "\0" + "D[fib|n|n <= 1 ? n ? (n - 1){fib} + (n - 2){fib}] 20{fib}"),
     ];
 
     [ParamsSource(nameof(Sources))]
-    public string? Source { get; set; }
+    public BenchmarkSource? Source { get; set; }
 
-    static void Main(string[] args)
+    [Benchmark(Baseline = true)]
+    public TNumber RunInterpreted()
     {
-        BenchmarkRunner.Run<Program>();
+        return Run(CompilationMode.Disabled);
     }
 
-    [Benchmark]
-    public void RunByLowLevelExecutor()
+    // Measure parsing, state creation, requested optimization and compilation, and execution together.
+    // Each invocation starts fresh without reusing modules or compiled code.
+    protected TNumber Run(CompilationMode compilationMode)
     {
-        // Compile
+        // Parse
         CompilationContext context = CompilationContext.Empty;
-        List<IToken> tokens = Lexer.Lex(Source!, ref context);
+        List<IToken> tokens = Lexer.Lex(Source!.Code, ref context);
         IOperator op = Parser.Parse(tokens, ref context);
-        Optimizer.Optimize<NumberType>(ref op,
-                                       ref context,
-                                       OptimizeTarget.All,
-                                       new DefaultVariableSource<NumberType>(),
-                                       new DefaultArraySource<NumberType>());
-        LowLevelModule<NumberType> module = LowLevelCodeGenerator.Generate<NumberType>(op, context, LowLevelCodeGenerationOption.Default);
+
+        // Create evaluation state
+        var state = new SimpleEvaluationState<TNumber>(new DefaultVariableSource<TNumber>(),
+                                                       new DefaultArraySource<TNumber>(),
+                                                       new MemoryIOService(Source!.StandardInput));
+
+        // Optimize before execution
+        Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.All, state.Variables, state.GlobalArray);
+
+        // Generate low-level code
+        LowLevelModule<TNumber> module = LowLevelCodeGenerator.Generate<TNumber>(op, context, LowLevelCodeGenerationOption.Default);
 
         // Run
-        var state = new SimpleEvaluationState<NumberType>(new DefaultVariableSource<NumberType>(),
-                                                          new DefaultArraySource<NumberType>(),
-                                                          new MemoryIOService());
-        LowLevelExecutor.Execute(module, state);
+        if (compilationMode == CompilationMode.Eager)
+        {
+            return ILCompiler.Compile(module).Run(state);
+        }
+
+        return LowLevelExecutor.Execute(module, state);
     }
+}
+
+public class JitBenchmark<TNumber> : BenchmarkBase<TNumber>
+    where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
+{
+    [Benchmark]
+    public TNumber RunCompiled()
+    {
+        return Run(CompilationMode.Eager);
+    }
+}
+
+[NativeAot]
+public class NativeAotBenchmark<TNumber> : BenchmarkBase<TNumber>
+    where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
+{ }
+
+// Apply the runtime to the selected job so command-line options such as --job Short are preserved.
+internal sealed class NativeAotAttribute() : JobMutatorConfigBaseAttribute(
+    Job.Default.WithRuntime(NativeAotRuntime.From(Environment.Version)))
+{ }
+
+public sealed record BenchmarkSource(string Name, string Code, string StandardInput = "")
+{
+    internal const string SelfHostedName = "SelfHosted";
+
+    public override string ToString() => Name;
 }
