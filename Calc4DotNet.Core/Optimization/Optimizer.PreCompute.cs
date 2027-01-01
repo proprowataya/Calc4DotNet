@@ -1039,7 +1039,7 @@ public static partial class Optimizer
                 effectOperators.Add((new PrintCharOperator(new PreComputedOperator(TNumber.CreateTruncating(character))), TNumber.Zero));
             }
 
-            List<IOperator> operators = effectOperators.Select(static x => x.Operator).ToList();
+            List<IOperator> operators = effectOperators.Select(x => x.Operator).ToList();
             if (effectOperators.Count == 0 || effectOperators[^1].Result != value)
             {
                 operators.Add(new PreComputedOperator(value));

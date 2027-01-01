@@ -7,8 +7,10 @@ internal static class CommandLineArgs
     public const string Help = "--help";
     public const string IntegerSize = "--size";
     public const string IntegerSizeShort = "-s";
-    public const string EnableOptimization = "-O1";
-    public const string DisableOptimization = "-O0";
+    public const string DisabledOptimization = "-O0";
+    // Tiered optimization is unsupported. This option is used only to report an error.
+    public const string TieredOptimization = "-O1";
+    public const string EagerOptimization = "-O2";
     public const string InfinitePrecisionInteger = "inf";
 }
 
@@ -23,10 +25,12 @@ Options:
 {CommandLineArgs.IntegerSize}|{CommandLineArgs.IntegerSizeShort} <size>
     Specify the size of integer
     size: 32, 64 (default), 128, inf (meaning infinite-precision or arbitrary-precision)
-{CommandLineArgs.DisableOptimization}
+{CommandLineArgs.DisabledOptimization}
     Disable optimization
-{CommandLineArgs.EnableOptimization}
-    Enable optimization (default)";
+{CommandLineArgs.EagerOptimization}
+    Enable optimization (default)
+
+Tiered optimization ({CommandLineArgs.TieredOptimization}) is not supported by this compiler.";
 
     public static string GetHelp() => HelpText;
 
@@ -65,13 +69,19 @@ Options:
                         var arg => throw new CommandLineArgsParseException($"Type \"{arg}\" is not supported."),
                     };
                     break;
-                case CommandLineArgs.EnableOptimization:
-                    optimize = true;
-                    break;
-                case CommandLineArgs.DisableOptimization:
+                case CommandLineArgs.DisabledOptimization:
                     optimize = false;
                     break;
+                case CommandLineArgs.TieredOptimization:
+                    throw new CommandLineArgsParseException($"Option \"{args[i]}\" is not supported by this compiler.");
+                case CommandLineArgs.EagerOptimization:
+                    optimize = true;
+                    break;
                 default:
+                    if (args[i].StartsWith('-'))
+                    {
+                        throw new CommandLineArgsParseException($"Option \"{args[i]}\" is not supported.");
+                    }
                     if (sourcePath is not null)
                     {
                         throw new CommandLineArgsParseException("Multiple source files are not allowed.");

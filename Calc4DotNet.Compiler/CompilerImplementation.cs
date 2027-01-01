@@ -107,7 +107,7 @@ internal static class CompilerImplementation
          * Generate an entry point code.
          */
         var entryPointTypeBuilder = moduleBuidler.DefineType("Program");
-        var entryPoint = entryPointTypeBuilder.DefineMethod("Main", MethodAttributes.HideBySig | MethodAttributes.Public | MethodAttributes.Static);
+        var entryPoint = entryPointTypeBuilder.DefineMethod("Main", MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig);
         var il = entryPoint.GetILGenerator();
         il.Emit(OpCodes.Newobj, compiledModule.GetConstructor([])!);
         il.Emit(OpCodes.Newobj, typeof(DefaultVariableSource<TNumber>).GetConstructor([])!);

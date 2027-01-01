@@ -42,12 +42,12 @@ internal abstract class Calc4Base<TNumber>
             IOperator op = Parser.Parse(tokens, ref context);
 
             // Optimize
-            if (setting.Optimize)
+            if (setting.OptimizationMode == OptimizationMode.Eager)
             {
                 Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.All, state.Variables, state.GlobalArray);
             }
 
-            // Generate low-level code and IL module
+            // Generate the low-level module.
             LowLevelModule<TNumber> module = LowLevelCodeGenerator.Generate<TNumber>(op, context, LowLevelCodeGenerationOption.Default);
 
             // Print detail information of operators and low-level module
@@ -58,20 +58,53 @@ internal abstract class Calc4Base<TNumber>
 
             // Execute
             TNumber result;
-            if (setting.ExecutorType == ExecutorType.LowLevel)
+            switch (setting.CompilationMode)
             {
-                result = LowLevelExecutor.Execute(module, state);
-            }
+                case CompilationMode.Disabled:
 #if !NO_JIT_COMPILER
-            else if (setting.ExecutorType == ExecutorType.JIT)
-            {
-                ICompiledModule<TNumber> ilModule = ILCompiler.Compile(module);
-                result = ilModule.Run(state);
-            }
+                case CompilationMode.Tiered:
 #endif
-            else
-            {
-                throw new InvalidOperationException();
+                    {
+                        // Skip optimization when no user-defined operator needs it.
+                        TieredOptimizationOption<TNumber>? optimization = null;
+                        if (setting.OptimizationMode == OptimizationMode.Tiered && context.HasUnoptimizedOperators)
+                        {
+                            optimization = new TieredOptimizationOption<TNumber>(currentModule =>
+                            {
+                                // Optimize and regenerate operators without restarting the entry point.
+                                Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.UserDefinedOperators);
+                                var optimizedModule = LowLevelCodeGenerator.RegenerateUserDefinedOperators(currentModule, context, LowLevelCodeGenerationOption.Default);
+                                if (setting.Dump)
+                                {
+                                    Console.WriteLine("Tiered optimization has been applied to the module.");
+                                    PrintDetailInformation(op, context, optimizedModule);
+                                }
+                                return optimizedModule;
+                            });
+                        }
+
+                        TieredCompilationOption<TNumber>? compilation = null;
+#if !NO_JIT_COMPILER
+                        // Skip compilation when there are no user-defined operators.
+                        if (setting.CompilationMode == CompilationMode.Tiered && !module.UserDefinedOperators.IsEmpty)
+                        {
+                            compilation = new TieredCompilationOption<TNumber>(new OperatorCompiler<TNumber>());
+                        }
+#endif
+
+                        result = LowLevelExecutor.Execute(module, state, optimization, compilation);
+                        break;
+                    }
+#if !NO_JIT_COMPILER
+                case CompilationMode.Eager:
+                    {
+                        ICompiledModule<TNumber> ilModule = ILCompiler.Compile(module);
+                        result = ilModule.Run(state);
+                        break;
+                    }
+#endif
+                default:
+                    throw new InvalidOperationException();
             }
 
             TimeSpan elapsed = sw.Elapsed;
@@ -137,25 +170,35 @@ internal abstract class Calc4Base<TNumber>
 
     private static void PrintLowLevelOperations(LowLevelModule<TNumber> module)
     {
-        static void Print(ImmutableArray<LowLevelOperation> operations, string name, int? maxStackSize)
+        static void Print(ImmutableArray<LowLevelOperation> operations, string name, int maxStackSize, int? operatorIndex = null)
         {
-            Console.WriteLine($"Operator \"{name}\"");
-
-            if (maxStackSize is not null)
+            string header = $"Operator \"{name}\"";
+            if (operatorIndex is not null)
             {
-                Console.WriteLine($"MaxStack: {maxStackSize.GetValueOrDefault()}");
+                header += $" ({operatorIndex})";
             }
+
+            Console.WriteLine(header);
+            Console.WriteLine($"MaxStack: {maxStackSize}");
 
             for (int i = 0; i < operations.Length; i++)
             {
-                Console.WriteLine($"    {i,-4}: {operations[i]}");
+                LowLevelOperation operation = operations[i];
+                Opcode displayOpcode = operation.Opcode switch
+                {
+                    Opcode.CallUnresolved => Opcode.Call,
+                    Opcode.TailCallUnresolved => Opcode.TailCall,
+                    _ => operation.Opcode,
+                };
+                Console.WriteLine($"    {i,-4}: {new LowLevelOperation(displayOpcode, operation.Value)}");
             }
         }
 
-        Print(module.EntryPoint, "Main", null);
-        foreach (var userDefinedOperator in module.UserDefinedOperators)
+        Print(module.EntryPoint, "Main", module.EntryPointMaxStackSize);
+        for (int i = 0; i < module.UserDefinedOperators.Length; i++)
         {
-            Print(userDefinedOperator.Operations, userDefinedOperator.Definition.Name, userDefinedOperator.MaxStackSize);
+            var userDefinedOperator = module.UserDefinedOperators[i];
+            Print(userDefinedOperator.Operations, userDefinedOperator.Definition.Name, userDefinedOperator.MaxStackSize, i);
         }
     }
 }

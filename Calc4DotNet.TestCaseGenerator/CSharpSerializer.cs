@@ -203,6 +203,9 @@ internal struct CSharpSerializer
         Serialize(module.EntryPointLocalCount);
         WriteLine(",", insertIndent: false);
 
+        Serialize(module.EntryPointMaxStackSize);
+        WriteLine(",", insertIndent: false);
+
         Serialize(module.ConstTable);
         WriteLine(",", insertIndent: false);
 
@@ -210,6 +213,12 @@ internal struct CSharpSerializer
         WriteLine(",", insertIndent: false);
 
         Serialize(module.Variables);
+        WriteLine(",", insertIndent: false);
+
+        Serialize(module.UsesArray);
+        WriteLine(",", insertIndent: false);
+
+        Serialize(module.UsesIOService);
         WriteLine(null, insertIndent: false);
 
         indent--;

@@ -81,6 +81,10 @@ public class ExecutionFailureTest
                 case ExecutorType.LowLevel:
                     LowLevelExecutor.Execute<TNumber>(module, state);
                     break;
+                case ExecutorType.Tiered:
+                    LowLevelExecutor.Execute(module, state,
+                                             compilation: new(new OperatorCompiler<TNumber>(), 1));
+                    break;
                 case ExecutorType.Jit:
                     ilModule.Run(state);
                     break;

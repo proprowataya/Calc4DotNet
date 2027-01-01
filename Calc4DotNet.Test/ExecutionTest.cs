@@ -14,7 +14,7 @@ namespace Calc4DotNet.Test;
 
 internal enum ExecutorType
 {
-    Tree, LowLevel, Jit,
+    Tree, LowLevel, Tiered, Jit,
 }
 
 public class ExecutionTest
@@ -24,22 +24,25 @@ public class ExecutionTest
          from valueType in ValueTypes
          where !testCase.SkipTypes?.Contains(valueType) ?? true
          from executorType in ExecutorTypes
-         from target in OptimizeTargets
-         select new object[] { testCase, valueType, executorType, target })
+         from optimizeDuringExecution in executorType is ExecutorType.LowLevel or ExecutorType.Tiered ? new[] { false, true } : new[] { false }
+         from target in optimizeDuringExecution ? [null] : OptimizeTargets
+         select new object[] { testCase, valueType, executorType, target, optimizeDuringExecution })
         .ToArray();
 
     [Theory, MemberData(nameof(Source))]
     private static void TestCompilationAndExecution(TestCase testCase,
                                                     Type valueType,
                                                     ExecutorType executorType,
-                                                    OptimizeTarget? target)
+                                                    OptimizeTarget? target,
+                                                    bool optimizeDuringExecution)
     {
-        TestCoreGeneric(executorType, target, testCase, (dynamic)Activator.CreateInstance(valueType)!);
+        TestCoreGeneric(executorType, target, testCase, optimizeDuringExecution, (dynamic)Activator.CreateInstance(valueType)!);
     }
 
     private static void TestCoreGeneric<TNumber>(ExecutorType executorType,
                                                  OptimizeTarget? target,
                                                  TestCase testCase,
+                                                 bool optimizeDuringExecution,
                                                  TNumber dummy)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
@@ -107,11 +110,20 @@ public class ExecutionTest
         {
             TNumber expected = TNumber.CreateTruncating(testCase.ExpectedValue);
             IEvaluationState<TNumber> state = CreateEvaluationState<TNumber>(testCase.StandardInput);
+            TieredOptimizationOption<TNumber>? optimization = optimizeDuringExecution
+                ? new TieredOptimizationOption<TNumber>(currentModule =>
+                {
+                    Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.UserDefinedOperators);
+                    return LowLevelCodeGenerator.RegenerateUserDefinedOperators(currentModule, context, LowLevelCodeGenerationOption.Default);
+                })
+                : null;
 
             object actual = executorType switch
             {
                 ExecutorType.Tree => Evaluator.Evaluate<TNumber>(op, context, state),
-                ExecutorType.LowLevel => LowLevelExecutor.Execute(module, state),
+                ExecutorType.LowLevel => LowLevelExecutor.Execute(module, state, optimization),
+                ExecutorType.Tiered => LowLevelExecutor.Execute(module, state, optimization,
+                                                                new TieredCompilationOption<TNumber>(new OperatorCompiler<TNumber>())),
                 ExecutorType.Jit => ILCompiler.Compile(module).Run(state),
                 _ => throw new InvalidOperationException(),
             };

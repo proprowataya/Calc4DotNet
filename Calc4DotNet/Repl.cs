@@ -7,8 +7,14 @@ internal static class ReplCommand
 {
     public const string DumpOff = "#dump off";
     public const string DumpOn = "#dump on";
-    public const string OptimizeOff = "#optimize off";
-    public const string OptimizeOn = "#optimize on";
+#if !NO_JIT_COMPILER
+    public const string DisabledCompilation = "#compile 0";
+    public const string TieredCompilation = "#compile 1";
+    public const string EagerCompilation = "#compile 2";
+#endif
+    public const string DisabledOptimization = "#optimize 0";
+    public const string TieredOptimization = "#optimize 1";
+    public const string EagerOptimization = "#optimize 2";
     public const string Reset = "#reset";
 }
 
@@ -22,8 +28,8 @@ internal class Repl<TNumber> : Calc4Base<TNumber>
     {
         Console.WriteLine("Calc4 REPL");
         Console.WriteLine($"    Integer type: {setting.NumberType}");
-        Console.WriteLine($"    Executor: {setting.ExecutorType}");
-        Console.WriteLine($"    Optimize: {(setting.Optimize ? "on" : "off")}");
+        Console.WriteLine($"    Compilation: {setting.CompilationMode}");
+        Console.WriteLine($"    Optimization: {setting.OptimizationMode}");
         Console.WriteLine();
 
         while (true)
@@ -44,11 +50,39 @@ internal class Repl<TNumber> : Calc4Base<TNumber>
                 case ReplCommand.DumpOn:
                     setting = setting with { Dump = true };
                     break;
-                case ReplCommand.OptimizeOff:
-                    setting = setting with { Optimize = false };
+#if !NO_JIT_COMPILER
+                case ReplCommand.DisabledCompilation:
+                    setting = setting with { CompilationMode = CompilationMode.Disabled };
                     break;
-                case ReplCommand.OptimizeOn:
-                    setting = setting with { Optimize = true };
+                case ReplCommand.TieredCompilation:
+                    setting = setting with { CompilationMode = CompilationMode.Tiered };
+                    break;
+                case ReplCommand.EagerCompilation:
+                    if (setting.OptimizationMode == OptimizationMode.Tiered)
+                    {
+                        Console.WriteLine($"Error: Command \"{ReplCommand.EagerCompilation}\" cannot be combined with \"{ReplCommand.TieredOptimization}\". Use \"{ReplCommand.DisabledOptimization}\" or \"{ReplCommand.EagerOptimization}\" first. The command was ignored.");
+                        Console.WriteLine();
+                        break;
+                    }
+                    setting = setting with { CompilationMode = CompilationMode.Eager };
+                    break;
+#endif
+                case ReplCommand.DisabledOptimization:
+                    setting = setting with { OptimizationMode = OptimizationMode.Disabled };
+                    break;
+                case ReplCommand.TieredOptimization:
+#if !NO_JIT_COMPILER
+                    if (setting.CompilationMode == CompilationMode.Eager)
+                    {
+                        Console.WriteLine($"Error: Command \"{ReplCommand.TieredOptimization}\" cannot be combined with \"{ReplCommand.EagerCompilation}\". Use \"{ReplCommand.DisabledCompilation}\" or \"{ReplCommand.TieredCompilation}\" first. The command was ignored.");
+                        Console.WriteLine();
+                        break;
+                    }
+#endif
+                    setting = setting with { OptimizationMode = OptimizationMode.Tiered };
+                    break;
+                case ReplCommand.EagerOptimization:
+                    setting = setting with { OptimizationMode = OptimizationMode.Eager };
                     break;
                 case ReplCommand.Reset:
                     context = CompilationContext.Empty;

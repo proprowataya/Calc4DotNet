@@ -12,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\Calc4DotNet\AssemblyInfo.cs" Link="AssemblyInfo.cs" />
     <Compile Include="..\Calc4DotNet\Calc4Base.cs" Link="Calc4Base.cs" />
     <Compile Include="..\Calc4DotNet\CommandLineArgsParser.cs" Link="CommandLineArgsParser.cs" />
     <Compile Include="..\Calc4DotNet\Executor.cs" Link="Executor.cs" />

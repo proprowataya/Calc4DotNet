@@ -43,6 +43,13 @@ public enum Opcode : byte
     Input, PrintChar,
     Add, Sub, Mult, Div, DivChecked, Mod, ModChecked,
     Goto, GotoIfTrue, GotoIfFalse, GotoIfEqual, GotoIfNotEqual, GotoIfLessThan, GotoIfLessThanOrEqual, GotoIfGreaterThan, GotoIfGreaterThanOrEqual,
-    Call, Return, Halt,
+    Call,               // Value is the interpreter target address, one instruction before the body.
+    CallJit,            // Value is the compiled operator array index.
+    TailCall,           // Value is the interpreter target address, one instruction before the body.
+    TailCallJit,        // Value is the compiled operator array index.
+    Return,
+    Halt,
     Lavel,
+    CallUnresolved,     // Value is the operator index in the module.
+    TailCallUnresolved, // Value is the operator index in the module.
 }

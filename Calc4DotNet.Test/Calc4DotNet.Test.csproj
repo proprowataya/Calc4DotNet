@@ -14,9 +14,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Calc4DotNet\Calc4DotNet.csproj" />
     <ProjectReference Include="..\Calc4DotNet.Compiler\Calc4DotNet.Compiler.csproj" />
     <ProjectReference Include="..\Calc4DotNet.Core.ILCompilation\Calc4DotNet.Core.ILCompilation.csproj" />
     <ProjectReference Include="..\Calc4DotNet.Core\Calc4DotNet.Core.csproj" />
+    <ProjectReference Include="..\Calc4DotNet.Native\Calc4DotNet.Native.csproj" Aliases="Native" />
   </ItemGroup>
 
 </Project>

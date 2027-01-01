@@ -21,9 +21,12 @@ internal sealed class LowLevelModuleEqualityComparer<TNumber> : IEqualityCompare
             (_, null) => false,
             _ => x.EntryPoint.SequenceEqual(y.EntryPoint)
                  && x.EntryPointLocalCount == y.EntryPointLocalCount
+                 && x.EntryPointMaxStackSize == y.EntryPointMaxStackSize
                  && x.ConstTable.SequenceEqual(y.ConstTable)
                  && x.UserDefinedOperators.SequenceEqual(y.UserDefinedOperators)
-                 && x.Variables.SequenceEqual(y.Variables),
+                 && x.Variables.SequenceEqual(y.Variables)
+                 && x.UsesArray == y.UsesArray
+                 && x.UsesIOService == y.UsesIOService,
         };
     }
 

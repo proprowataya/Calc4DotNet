@@ -63,12 +63,15 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -88,12 +91,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -153,12 +159,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -178,12 +187,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -243,12 +255,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -268,12 +283,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -333,12 +351,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -358,12 +379,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -423,12 +447,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -448,12 +475,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -513,12 +543,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -538,12 +571,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -603,12 +639,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -628,12 +667,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -693,12 +735,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -718,12 +763,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -783,12 +831,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -808,12 +859,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -873,12 +927,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -898,12 +955,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -963,12 +1023,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -988,12 +1051,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1053,12 +1119,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1078,12 +1147,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1143,12 +1215,15 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1168,12 +1243,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1271,12 +1349,15 @@ internal static class TestCases
                                 /* 33 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1296,13 +1377,16 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                                 12345678
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1397,12 +1481,15 @@ internal static class TestCases
                                 /* 27 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1422,12 +1509,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1519,12 +1609,15 @@ internal static class TestCases
                                 /* 29 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1544,12 +1637,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1630,12 +1726,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1655,12 +1754,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1741,12 +1843,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1766,12 +1871,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1852,12 +1960,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -1877,12 +1988,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -1957,12 +2071,15 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2002,12 +2119,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -2082,12 +2202,15 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2127,12 +2250,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -2213,12 +2339,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2238,12 +2367,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -2324,12 +2456,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2349,12 +2484,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -2435,12 +2573,15 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2460,12 +2601,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -2540,12 +2684,15 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2585,12 +2732,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -2665,12 +2815,15 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2710,12 +2863,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -2901,12 +3057,15 @@ internal static class TestCases
                                 /* 71 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -2981,12 +3140,15 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -3044,12 +3206,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -3069,12 +3234,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -3131,12 +3299,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -3156,12 +3327,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -3296,10 +3470,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -3383,7 +3558,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -3504,6 +3681,7 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -3533,7 +3711,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -3625,10 +3805,11 @@ internal static class TestCases
                                 /* 15 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadConst, 3),
                                 /* 17 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 18 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 18 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 19 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -3644,7 +3825,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -3680,6 +3863,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -3695,7 +3879,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -3780,12 +3966,13 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -3819,7 +4006,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -3846,6 +4035,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -3859,7 +4049,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -3983,10 +4175,11 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 13 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -4010,7 +4203,7 @@ internal static class TestCases
                                         /* 14 */ new LowLevelOperation(Opcode.LoadArg, 2),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.Mult, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Return, 2),
                                         /* 19 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 20 */ new LowLevelOperation(Opcode.Return, 2)
@@ -4019,7 +4212,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4141,6 +4336,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                                 3628800
                             ],
@@ -4168,7 +4364,7 @@ internal static class TestCases
                                         /* 17 */ new LowLevelOperation(Opcode.Mult, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.StoreArg, 1),
                                         /* 19 */ new LowLevelOperation(Opcode.StoreArg, 2),
-                                        /* 20 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 20 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Return, 2),
                                         /* 22 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 23 */ new LowLevelOperation(Opcode.Return, 2),
@@ -4179,7 +4375,9 @@ internal static class TestCases
                                     2)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4261,12 +4459,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4286,12 +4487,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4373,12 +4577,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4398,12 +4605,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4485,12 +4695,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4510,12 +4723,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4597,12 +4813,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4622,12 +4841,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4709,12 +4931,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4734,12 +4959,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4821,12 +5049,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4846,12 +5077,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -4933,12 +5167,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -4958,12 +5195,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5045,12 +5285,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5070,12 +5313,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5157,12 +5403,15 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5182,12 +5431,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5260,12 +5512,15 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5289,12 +5544,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -5368,12 +5626,15 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5393,12 +5654,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5471,12 +5735,15 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5496,12 +5763,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5574,12 +5844,15 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5603,12 +5876,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -5706,12 +5982,15 @@ internal static class TestCases
                                 /* 29 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5731,12 +6010,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5833,12 +6115,15 @@ internal static class TestCases
                                 /* 29 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5858,12 +6143,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -5939,12 +6227,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -5964,12 +6255,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6045,12 +6339,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6070,12 +6367,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6151,12 +6451,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6176,12 +6479,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6257,12 +6563,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6282,12 +6591,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6375,12 +6687,15 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6400,12 +6715,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6493,12 +6811,15 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6518,12 +6839,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6611,12 +6935,15 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6640,12 +6967,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -6734,12 +7064,15 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6763,12 +7096,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -6845,12 +7181,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6870,12 +7209,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -6951,12 +7293,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -6976,12 +7321,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7070,12 +7418,15 @@ internal static class TestCases
                                 /* 25 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7095,12 +7446,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7189,12 +7543,15 @@ internal static class TestCases
                                 /* 25 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7214,12 +7571,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7295,12 +7655,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7320,12 +7683,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7401,12 +7767,15 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7426,12 +7795,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7502,13 +7874,16 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7556,13 +7931,16 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -7628,10 +8006,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -7659,7 +8038,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7686,6 +8067,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -7699,7 +8081,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -7808,7 +8192,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 11 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 12 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 12 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 15 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -7819,11 +8203,12 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 21 */ new LowLevelOperation(Opcode.LoadConst, 4),
                                 /* 22 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 23 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 23 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 24 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 25 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            4,
                             [
                             ],
                             [
@@ -7841,7 +8226,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -7880,6 +8267,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -7897,7 +8285,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8021,7 +8411,7 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.LoadConst, 9),
                                 /* 16 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 19 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 20 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -8037,11 +8427,12 @@ internal static class TestCases
                                 /* 30 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 31 */ new LowLevelOperation(Opcode.LoadConst, 3),
                                 /* 32 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 33 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 33 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 34 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 35 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            5,
                             [
                             ],
                             [
@@ -8059,7 +8450,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8098,6 +8491,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -8115,7 +8509,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8250,7 +8646,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 12 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 12 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 15 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -8260,6 +8656,7 @@ internal static class TestCases
                                 /* 19 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -8287,7 +8684,7 @@ internal static class TestCases
                                         /* 18 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 19 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
-                                        /* 21 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 21 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 22 */ new LowLevelOperation(Opcode.Return, 2),
                                         /* 23 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 2)
@@ -8296,7 +8693,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8416,6 +8815,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -8442,7 +8842,7 @@ internal static class TestCases
                                         /* 17 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.StoreArg, 1),
                                         /* 19 */ new LowLevelOperation(Opcode.StoreArg, 2),
-                                        /* 20 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 20 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Return, 2),
                                         /* 22 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 23 */ new LowLevelOperation(Opcode.Return, 2),
@@ -8453,7 +8853,9 @@ internal static class TestCases
                                     2)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8540,13 +8942,16 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "y"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8570,13 +8975,16 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "y"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8670,6 +9078,7 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -8677,7 +9086,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8716,6 +9127,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -8723,7 +9135,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8817,6 +9231,7 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -8824,7 +9239,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8863,6 +9280,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -8870,7 +9288,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -8950,6 +9370,7 @@ internal static class TestCases
                                 /* 19 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -8957,7 +9378,9 @@ internal static class TestCases
                             [
                                 "x",
                                 "y"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -8977,12 +9400,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -9109,6 +9535,7 @@ internal static class TestCases
                                 /* 41 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -9116,7 +9543,9 @@ internal static class TestCases
                             [
                                 "x",
                                 "y"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -9140,13 +9569,16 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "y"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -9276,6 +9708,7 @@ internal static class TestCases
                                 /* 38 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -9283,7 +9716,9 @@ internal static class TestCases
                             [
                                 "x",
                                 "y"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -9303,12 +9738,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -9439,6 +9877,7 @@ internal static class TestCases
                                 /* 38 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -9446,7 +9885,9 @@ internal static class TestCases
                             [
                                 "x",
                                 "y"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -9481,13 +9922,16 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -9596,7 +10040,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.GotoIfFalse, 9),
-                                /* 08 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 08 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.GotoIfTrue, 11),
                                 /* 10 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.Goto, 12),
@@ -9613,6 +10057,7 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -9644,7 +10089,9 @@ internal static class TestCases
                             ],
                             [
                                 "y"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -9692,6 +10139,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -9713,7 +10161,9 @@ internal static class TestCases
                             ],
                             [
                                 "y"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -9840,10 +10290,11 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 09 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 09 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -9864,7 +10315,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -9872,7 +10323,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -9882,7 +10333,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -10078,6 +10531,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -10097,11 +10551,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -10115,11 +10569,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -10132,7 +10586,9 @@ internal static class TestCases
                                     2)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -10298,10 +10754,11 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -10319,7 +10776,7 @@ internal static class TestCases
                                         /* 08 */ new LowLevelOperation(Opcode.Mult, 0),
                                         /* 09 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 10 */ new LowLevelOperation(Opcode.Add, 0),
-                                        /* 11 */ new LowLevelOperation(Opcode.Call, 1),
+                                        /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     4,
@@ -10352,14 +10809,16 @@ internal static class TestCases
                                         /* 22 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.LoadArg, 2),
-                                        /* 25 */ new LowLevelOperation(Opcode.Call, 1),
+                                        /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                         /* 26 */ new LowLevelOperation(Opcode.Return, 3)
                                     ],
                                     3,
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -10579,6 +11038,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -10602,7 +11062,7 @@ internal static class TestCases
                                         /* 14 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 1),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 1),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                         /* 18 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     3,
@@ -10650,14 +11110,16 @@ internal static class TestCases
                                         /* 37 */ new LowLevelOperation(Opcode.StoreArg, 1),
                                         /* 38 */ new LowLevelOperation(Opcode.StoreArg, 2),
                                         /* 39 */ new LowLevelOperation(Opcode.StoreArg, 3),
-                                        /* 40 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 40 */ new LowLevelOperation(Opcode.TailCallUnresolved, 1),
                                         /* 41 */ new LowLevelOperation(Opcode.Return, 3)
                                     ],
                                     3,
                                     3)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -11061,10 +11523,11 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 11 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -11113,7 +11576,7 @@ internal static class TestCases
                                         /* 39 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 40 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 41 */ new LowLevelOperation(Opcode.DivChecked, 0),
-                                        /* 42 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 42 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 43 */ new LowLevelOperation(Opcode.Return, 5),
                                         /* 44 */ new LowLevelOperation(Opcode.LoadArg, 5),
                                         /* 45 */ new LowLevelOperation(Opcode.LoadArg, 3),
@@ -11158,7 +11621,7 @@ internal static class TestCases
                                         /* 84 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 85 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 86 */ new LowLevelOperation(Opcode.DivChecked, 0),
-                                        /* 87 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 87 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 88 */ new LowLevelOperation(Opcode.Return, 5),
                                         /* 89 */ new LowLevelOperation(Opcode.LoadArg, 5),
                                         /* 90 */ new LowLevelOperation(Opcode.LoadArg, 3),
@@ -11195,14 +11658,16 @@ internal static class TestCases
                                         /* 18 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 19 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadArg, 1),
-                                        /* 21 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 21 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 22 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     5,
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -11615,6 +12080,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -11652,7 +12118,7 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.StoreArg, 3),
                                         /* 29 */ new LowLevelOperation(Opcode.StoreArg, 4),
                                         /* 30 */ new LowLevelOperation(Opcode.StoreArg, 5),
-                                        /* 31 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 31 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.Return, 5),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadArg, 5),
                                         /* 34 */ new LowLevelOperation(Opcode.LoadArg, 3),
@@ -11694,7 +12160,7 @@ internal static class TestCases
                                         /* 70 */ new LowLevelOperation(Opcode.StoreArg, 3),
                                         /* 71 */ new LowLevelOperation(Opcode.StoreArg, 4),
                                         /* 72 */ new LowLevelOperation(Opcode.StoreArg, 5),
-                                        /* 73 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 73 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 74 */ new LowLevelOperation(Opcode.Return, 5),
                                         /* 75 */ new LowLevelOperation(Opcode.LoadArg, 5),
                                         /* 76 */ new LowLevelOperation(Opcode.LoadArg, 3),
@@ -11726,7 +12192,7 @@ internal static class TestCases
                                         /* 13 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 15 */ new LowLevelOperation(Opcode.DivChecked, 0),
-                                        /* 16 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 16 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 18 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 1),
@@ -11735,7 +12201,7 @@ internal static class TestCases
                                         /* 22 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 24 */ new LowLevelOperation(Opcode.DivChecked, 0),
-                                        /* 25 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 26 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 27 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 28 */ new LowLevelOperation(Opcode.Return, 1)
@@ -11744,7 +12210,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -11939,10 +12407,11 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 18 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            4,
                             [
                             ],
                             [
@@ -11961,7 +12430,7 @@ internal static class TestCases
                                         /* 09 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 10 */ new LowLevelOperation(Opcode.LoadArg, 2),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadArg, 1),
-                                        /* 12 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 12 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.LoadArg, 2),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -11971,7 +12440,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 21 */ new LowLevelOperation(Opcode.LoadArg, 3),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 24 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -11981,8 +12450,8 @@ internal static class TestCases
                                         /* 29 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 30 */ new LowLevelOperation(Opcode.LoadArg, 3),
                                         /* 31 */ new LowLevelOperation(Opcode.LoadArg, 2),
-                                        /* 32 */ new LowLevelOperation(Opcode.Call, 0),
-                                        /* 33 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 32 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                        /* 33 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 34 */ new LowLevelOperation(Opcode.Return, 3),
                                         /* 35 */ new LowLevelOperation(Opcode.LoadArg, 2),
                                         /* 36 */ new LowLevelOperation(Opcode.Return, 3)
@@ -11991,7 +12460,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -12459,6 +12930,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -12484,20 +12956,20 @@ internal static class TestCases
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 18 */ new LowLevelOperation(Opcode.LoadLocal, 2),
-                                        /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 21 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 22 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.LoadLocal, 2),
                                         /* 24 */ new LowLevelOperation(Opcode.LoadLocal, 0),
-                                        /* 25 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 26 */ new LowLevelOperation(Opcode.LoadLocal, 2),
                                         /* 27 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 28 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 30 */ new LowLevelOperation(Opcode.LoadLocal, 1),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
-                                        /* 32 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                        /* 32 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 33 */ new LowLevelOperation(Opcode.Goto, 34),
                                         /* 34 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 35 */ new LowLevelOperation(Opcode.LoadArg, 2),
@@ -12516,20 +12988,20 @@ internal static class TestCases
                                         /* 48 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 49 */ new LowLevelOperation(Opcode.LoadLocal, 4),
                                         /* 50 */ new LowLevelOperation(Opcode.LoadLocal, 5),
-                                        /* 51 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 51 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 52 */ new LowLevelOperation(Opcode.LoadLocal, 4),
                                         /* 53 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 54 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 55 */ new LowLevelOperation(Opcode.LoadLocal, 5),
                                         /* 56 */ new LowLevelOperation(Opcode.LoadLocal, 3),
-                                        /* 57 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 57 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 58 */ new LowLevelOperation(Opcode.LoadLocal, 5),
                                         /* 59 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 60 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 61 */ new LowLevelOperation(Opcode.LoadLocal, 3),
                                         /* 62 */ new LowLevelOperation(Opcode.LoadLocal, 4),
-                                        /* 63 */ new LowLevelOperation(Opcode.Call, 0),
-                                        /* 64 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 63 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                        /* 64 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 65 */ new LowLevelOperation(Opcode.Goto, 66),
                                         /* 66 */ new LowLevelOperation(Opcode.LoadLocal, 4),
                                         /* 67 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -12548,26 +13020,26 @@ internal static class TestCases
                                         /* 80 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 81 */ new LowLevelOperation(Opcode.LoadLocal, 7),
                                         /* 82 */ new LowLevelOperation(Opcode.LoadLocal, 8),
-                                        /* 83 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 83 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 84 */ new LowLevelOperation(Opcode.LoadLocal, 7),
                                         /* 85 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 86 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 87 */ new LowLevelOperation(Opcode.LoadLocal, 8),
                                         /* 88 */ new LowLevelOperation(Opcode.LoadLocal, 6),
-                                        /* 89 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 89 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 90 */ new LowLevelOperation(Opcode.LoadLocal, 8),
                                         /* 91 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 92 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 93 */ new LowLevelOperation(Opcode.LoadLocal, 6),
                                         /* 94 */ new LowLevelOperation(Opcode.LoadLocal, 7),
-                                        /* 95 */ new LowLevelOperation(Opcode.Call, 0),
-                                        /* 96 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 95 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                        /* 96 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 97 */ new LowLevelOperation(Opcode.Goto, 98),
                                         /* 98 */ new LowLevelOperation(Opcode.LoadLocal, 7),
                                         /* 99 */ new LowLevelOperation(Opcode.StoreArg, 1),
                                         /* 100 */ new LowLevelOperation(Opcode.StoreArg, 2),
                                         /* 101 */ new LowLevelOperation(Opcode.StoreArg, 3),
-                                        /* 102 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 102 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 103 */ new LowLevelOperation(Opcode.Return, 3),
                                         /* 104 */ new LowLevelOperation(Opcode.LoadArg, 2),
                                         /* 105 */ new LowLevelOperation(Opcode.Return, 3)
@@ -12576,7 +13048,9 @@ internal static class TestCases
                                     9)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -12623,13 +13097,16 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -12653,13 +13130,16 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -12695,13 +13175,16 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -12721,12 +13204,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -12773,13 +13259,16 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -12803,13 +13292,16 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -12845,13 +13337,16 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -12871,12 +13366,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -12997,14 +13495,15 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 3),
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 16 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 17 */ new LowLevelOperation(Opcode.Call, 0),
-                                /* 18 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
+                                /* 18 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 19 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -13028,7 +13527,9 @@ internal static class TestCases
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13081,6 +13582,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -13104,7 +13606,9 @@ internal static class TestCases
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -13174,12 +13678,13 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 7),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -13195,7 +13700,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13230,6 +13737,7 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -13245,7 +13753,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -13351,7 +13861,7 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 7),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.StoreVariable, 1),
@@ -13361,7 +13871,7 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 3),
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.StoreVariable, 3),
@@ -13372,6 +13882,7 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -13390,7 +13901,9 @@ internal static class TestCases
                                 "var1",
                                 "zero",
                                 "var2"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13454,6 +13967,7 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -13471,7 +13985,9 @@ internal static class TestCases
                                 null,
                                 "var1",
                                 "var2"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -13554,13 +14070,16 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13595,13 +14114,16 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -13684,13 +14206,16 @@ internal static class TestCases
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13725,13 +14250,16 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -13852,13 +14380,16 @@ internal static class TestCases
                                 /* 34 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -13893,13 +14424,16 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -14020,13 +14554,16 @@ internal static class TestCases
                                 /* 34 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -14061,13 +14598,16 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "var"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -14148,13 +14688,16 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -14206,13 +14749,16 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -14297,10 +14843,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -14332,7 +14879,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -14386,6 +14935,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -14403,7 +14953,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -14497,10 +15049,11 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -14517,7 +15070,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -14566,6 +15121,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -14582,7 +15138,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -14729,13 +15287,14 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -14756,7 +15315,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -14764,7 +15323,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -14775,7 +15334,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -15031,14 +15592,14 @@ internal static class TestCases
                         new LowLevelModule<Int32>(
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 18),
-                                /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 06 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 06 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 16),
-                                /* 08 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 08 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.StoreVariable, 0),
@@ -15047,6 +15608,7 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -15066,11 +15628,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -15084,11 +15646,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -15102,7 +15664,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -15322,7 +15886,7 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 18 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -15358,10 +15922,11 @@ internal static class TestCases
                                 /* 48 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 49 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 50 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 51 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 51 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 52 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -15382,7 +15947,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -15390,7 +15955,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -15418,7 +15983,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -15710,14 +16277,14 @@ internal static class TestCases
                         new LowLevelModule<Int32>(
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 18),
-                                /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 06 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 06 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 16),
-                                /* 08 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 08 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1000),
@@ -15731,6 +16298,7 @@ internal static class TestCases
                                 /* 19 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -15750,11 +16318,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -15768,11 +16336,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -15803,7 +16371,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -16020,7 +16590,7 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 18 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -16057,10 +16627,11 @@ internal static class TestCases
                                 /* 49 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 50 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 51 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 52 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 52 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 53 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -16081,7 +16652,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -16089,7 +16660,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -16117,7 +16688,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -16412,14 +16985,14 @@ internal static class TestCases
                         new LowLevelModule<Int32>(
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 18),
-                                /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 06 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 06 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 16),
-                                /* 08 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 08 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1000),
@@ -16434,6 +17007,7 @@ internal static class TestCases
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -16453,11 +17027,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -16471,11 +17045,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -16506,7 +17080,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -16682,12 +17258,13 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 3),
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 09 */ new LowLevelOperation(Opcode.Call, 2),
+                                /* 09 */ new LowLevelOperation(Opcode.CallUnresolved, 2),
                                 /* 10 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 11 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -16708,7 +17285,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -16716,7 +17293,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -16728,7 +17305,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -16745,7 +17322,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -16982,6 +17561,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -17001,11 +17581,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -17019,11 +17599,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -17038,7 +17618,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -17055,7 +17635,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -17239,12 +17821,13 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 13 */ new LowLevelOperation(Opcode.Call, 2),
+                                /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 2),
                                 /* 14 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -17265,7 +17848,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -17273,7 +17856,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -17285,7 +17868,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -17302,7 +17885,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -17544,10 +18129,11 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -17567,11 +18153,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -17585,11 +18171,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -17604,7 +18190,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -17621,7 +18207,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -17794,10 +18382,11 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 11 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -17818,7 +18407,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -17826,7 +18415,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -17838,7 +18427,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -17855,7 +18444,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -18092,6 +18683,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -18111,11 +18703,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -18129,11 +18721,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -18148,7 +18740,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -18165,7 +18757,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -18346,10 +18940,11 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -18370,7 +18965,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -18378,7 +18973,7 @@ internal static class TestCases
                                         /* 19 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 20 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 22 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 22 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 25 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -18390,7 +18985,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -18407,7 +19002,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -18649,10 +19246,11 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -18672,11 +19270,11 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -18690,11 +19288,11 @@ internal static class TestCases
                                         /* 28 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 29 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 30 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 31 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 31 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 37 */ new LowLevelOperation(Opcode.Goto, 38),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -18709,7 +19307,7 @@ internal static class TestCases
                                     new OperatorDefinition(Name: "fib2", NumOperands: 0),
                                     [
                                         /* 00 */ new LowLevelOperation(Opcode.LoadVariable, 0),
-                                        /* 01 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 01 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 02 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -18726,7 +19324,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -18884,12 +19484,13 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 09 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 09 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 10 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -18921,7 +19522,7 @@ internal static class TestCases
                                         /* 22 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 23 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 25 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 26 */ new LowLevelOperation(Opcode.LoadArg, 1),
                                         /* 27 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 28 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -18929,7 +19530,7 @@ internal static class TestCases
                                         /* 30 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 31 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 32 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 33 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 33 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 34 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 35 */ new LowLevelOperation(Opcode.Goto, 36),
                                         /* 36 */ new LowLevelOperation(Opcode.LoadArg, 1),
@@ -18941,7 +19542,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -19271,18 +19874,18 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 18),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 06 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 06 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 10 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.LoadConst, 17),
-                                /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.LoadConst, 16),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.Add, 0),
@@ -19292,6 +19895,7 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -19317,11 +19921,11 @@ internal static class TestCases
                                         /* 16 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 18 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 22 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 23 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 23 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 24 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 25 */ new LowLevelOperation(Opcode.Goto, 26),
                                         /* 26 */ new LowLevelOperation(Opcode.LoadLocal, 0),
@@ -19339,11 +19943,11 @@ internal static class TestCases
                                         /* 38 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 39 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 40 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 41 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 41 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 42 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                         /* 43 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 44 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 45 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 45 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 46 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 47 */ new LowLevelOperation(Opcode.Goto, 48),
                                         /* 48 */ new LowLevelOperation(Opcode.LoadLocal, 1),
@@ -19359,7 +19963,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -19405,12 +20011,15 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -19430,12 +20039,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -19492,12 +20104,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -19525,12 +20140,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -19634,13 +20252,16 @@ internal static class TestCases
                                 /* 30 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
                                 "zero"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -19668,12 +20289,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -19805,12 +20429,15 @@ internal static class TestCases
                                 /* 42 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            4,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -19838,12 +20465,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -19977,12 +20607,15 @@ internal static class TestCases
                                 /* 46 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -20002,12 +20635,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -20118,12 +20754,15 @@ internal static class TestCases
                                 /* 32 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -20187,12 +20826,15 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -20300,12 +20942,15 @@ internal static class TestCases
                                 /* 30 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            4,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -20333,12 +20978,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -20496,12 +21144,15 @@ internal static class TestCases
                                 /* 58 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -20529,13 +21180,16 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                                 131072
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -20641,7 +21295,7 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -20656,6 +21310,7 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -20699,7 +21354,9 @@ internal static class TestCases
                             ],
                             [
                                 "zero"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -20760,6 +21417,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -20787,7 +21445,9 @@ internal static class TestCases
                             ],
                             [
                                 "zero"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -20909,7 +21569,7 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -20924,6 +21584,7 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -20978,7 +21639,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21019,6 +21682,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -21034,7 +21698,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -21161,7 +21827,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -21176,6 +21842,7 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -21236,7 +21903,9 @@ internal static class TestCases
                             ],
                             [
                                 "zero"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21307,6 +21976,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -21343,7 +22013,9 @@ internal static class TestCases
                             ],
                             [
                                 "zero"
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -21482,12 +22154,13 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 06 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 06 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -21559,7 +22232,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21610,6 +22285,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -21634,7 +22310,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -21670,12 +22348,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21695,12 +22376,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -21745,12 +22429,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21779,12 +22466,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -21850,12 +22540,15 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21884,12 +22577,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -21944,10 +22640,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -21961,7 +22658,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -21988,6 +22687,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -22001,7 +22701,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -22112,12 +22814,15 @@ internal static class TestCases
                                 /* 32 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22181,12 +22886,15 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -22297,12 +23005,15 @@ internal static class TestCases
                                 /* 32 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22366,12 +23077,15 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -22407,12 +23121,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22432,12 +23149,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -22535,12 +23255,15 @@ internal static class TestCases
                                 /* 31 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22579,12 +23302,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -22621,12 +23347,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22646,12 +23375,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -22734,6 +23466,7 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -22741,7 +23474,9 @@ internal static class TestCases
                             [
                                 null,
                                 "empty"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22785,6 +23520,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -22792,7 +23528,9 @@ internal static class TestCases
                             [
                                 null,
                                 "empty"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -22875,6 +23613,7 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -22882,7 +23621,9 @@ internal static class TestCases
                             [
                                 null,
                                 "default"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -22926,6 +23667,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -22933,7 +23675,9 @@ internal static class TestCases
                             [
                                 null,
                                 "default"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23016,6 +23760,7 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -23023,7 +23768,9 @@ internal static class TestCases
                             [
                                 "/",
                                 "_2F"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23067,6 +23814,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23074,7 +23822,9 @@ internal static class TestCases
                             [
                                 "_2F",
                                 "/"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23157,6 +23907,7 @@ internal static class TestCases
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -23164,7 +23915,9 @@ internal static class TestCases
                             [
                                 "1",
                                 "_1"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23208,6 +23961,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23215,7 +23969,9 @@ internal static class TestCases
                             [
                                 "_1",
                                 "1"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23298,12 +24054,13 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 1),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -23333,7 +24090,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23367,6 +24126,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23388,7 +24148,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23471,12 +24233,13 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 1),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -23506,7 +24269,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23540,6 +24305,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23561,7 +24327,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23619,13 +24387,16 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
                                 "a-b"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23649,13 +24420,16 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
                                 "a-b"
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23712,10 +24486,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23733,7 +24508,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -23760,6 +24537,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23773,7 +24551,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -23874,10 +24654,11 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -23898,7 +24679,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.PrintChar, 0),
                                         /* 16 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -23912,7 +24693,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -24097,7 +24880,7 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.PrintChar, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.Goto, 16),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -24106,6 +24889,7 @@ internal static class TestCases
                                 /* 19 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -24124,7 +24908,7 @@ internal static class TestCases
                                         /* 08 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 09 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 10 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 12 */ new LowLevelOperation(Opcode.PrintChar, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Goto, 14),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -24137,7 +24921,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -24253,12 +25039,13 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -24279,7 +25066,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                         /* 16 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -24298,7 +25085,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -24492,7 +25281,7 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.Goto, 16),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadConst, 65),
@@ -24503,6 +25292,7 @@ internal static class TestCases
                                 /* 21 */ new LowLevelOperation(Opcode.LoadVariable, 0),
                                 /* 22 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -24521,7 +25311,7 @@ internal static class TestCases
                                         /* 08 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 09 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 10 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 12 */ new LowLevelOperation(Opcode.StoreVariable, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Goto, 14),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadConst, 65),
@@ -24535,7 +25325,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -24670,10 +25462,11 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 20 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -24694,7 +25487,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadArrayElement, 0),
                                         /* 16 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 17 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -24708,7 +25501,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -24912,7 +25707,7 @@ internal static class TestCases
                                 /* 14 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 15 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 16 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 17 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 17 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 18 */ new LowLevelOperation(Opcode.LoadArrayElement, 0),
                                 /* 19 */ new LowLevelOperation(Opcode.Goto, 20),
                                 /* 20 */ new LowLevelOperation(Opcode.LoadConst, 5),
@@ -24921,6 +25716,7 @@ internal static class TestCases
                                 /* 23 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 24 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -24939,7 +25735,7 @@ internal static class TestCases
                                         /* 08 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 09 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 10 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 12 */ new LowLevelOperation(Opcode.LoadArrayElement, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Goto, 14),
                                         /* 14 */ new LowLevelOperation(Opcode.LoadConst, 5),
@@ -24952,7 +25748,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -25066,7 +25864,7 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 05 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.LoadConst, 2),
@@ -25075,6 +25873,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -25095,7 +25894,7 @@ internal static class TestCases
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 13 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                         /* 17 */ new LowLevelOperation(Opcode.Mult, 0),
@@ -25114,7 +25913,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -25318,7 +26119,7 @@ internal static class TestCases
                                 /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 14 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                 /* 15 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.Goto, 17),
@@ -25334,6 +26135,7 @@ internal static class TestCases
                                 /* 26 */ new LowLevelOperation(Opcode.LoadArrayElement, 0),
                                 /* 27 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -25352,7 +26154,7 @@ internal static class TestCases
                                         /* 08 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 09 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 10 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 11 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 11 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 12 */ new LowLevelOperation(Opcode.LoadConst, 2),
                                         /* 13 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.Goto, 15),
@@ -25367,7 +26169,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -25481,7 +26285,7 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.LoadConst, 10),
                                 /* 05 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.LoadConst, 2),
@@ -25490,6 +26294,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -25515,7 +26320,7 @@ internal static class TestCases
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 17 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 18 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 20 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                         /* 21 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 22 */ new LowLevelOperation(Opcode.LoadConst, 0),
@@ -25529,7 +26334,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -25735,7 +26542,7 @@ internal static class TestCases
                                 /* 12 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 13 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 14 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 15 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 15 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.Goto, 18),
                                 /* 18 */ new LowLevelOperation(Opcode.LoadConst, 2),
@@ -25750,6 +26557,7 @@ internal static class TestCases
                                 /* 27 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             2,
+                            4,
                             [
                             ],
                             [
@@ -25769,7 +26577,7 @@ internal static class TestCases
                                         /* 10 */ new LowLevelOperation(Opcode.LoadLocal, 0),
                                         /* 11 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 12 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 13 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 13 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 14 */ new LowLevelOperation(Opcode.StoreArrayElement, 0),
                                         /* 15 */ new LowLevelOperation(Opcode.Goto, 16),
                                         /* 16 */ new LowLevelOperation(Opcode.LoadConst, 2),
@@ -25782,7 +26590,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -25917,10 +26727,11 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -25962,7 +26773,7 @@ internal static class TestCases
                                         /* 32 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 37 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -25983,7 +26794,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -26236,13 +27049,14 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 23 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 24 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 25 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 26 */ new LowLevelOperation(Opcode.Goto, 29),
                                 /* 27 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                 /* 28 */ new LowLevelOperation(Opcode.Goto, 29),
                                 /* 29 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                 /* 30 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -26274,7 +27088,7 @@ internal static class TestCases
                                         /* 21 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 22 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.StoreArg, 1),
-                                        /* 24 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 24 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 25 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 26 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                         /* 27 */ new LowLevelOperation(Opcode.Return, 1),
@@ -26285,7 +27099,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -26420,10 +27236,11 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -26465,7 +27282,7 @@ internal static class TestCases
                                         /* 32 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 33 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 34 */ new LowLevelOperation(Opcode.Sub, 0),
-                                        /* 35 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 35 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 36 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 37 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                         /* 38 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -26486,7 +27303,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -26739,13 +27558,14 @@ internal static class TestCases
                                 /* 22 */ new LowLevelOperation(Opcode.LoadLocal, 1),
                                 /* 23 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 24 */ new LowLevelOperation(Opcode.Sub, 0),
-                                /* 25 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 25 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 26 */ new LowLevelOperation(Opcode.Goto, 29),
                                 /* 27 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                 /* 28 */ new LowLevelOperation(Opcode.Goto, 29),
                                 /* 29 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                 /* 30 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
+                            2,
                             2,
                             [
                             ],
@@ -26777,7 +27597,7 @@ internal static class TestCases
                                         /* 21 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 22 */ new LowLevelOperation(Opcode.Sub, 0),
                                         /* 23 */ new LowLevelOperation(Opcode.StoreArg, 1),
-                                        /* 24 */ new LowLevelOperation(Opcode.Goto, -1),
+                                        /* 24 */ new LowLevelOperation(Opcode.TailCallUnresolved, 0),
                                         /* 25 */ new LowLevelOperation(Opcode.Return, 1),
                                         /* 26 */ new LowLevelOperation(Opcode.LoadConst, 111),
                                         /* 27 */ new LowLevelOperation(Opcode.Return, 1),
@@ -26788,7 +27608,9 @@ internal static class TestCases
                                     1)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -26839,12 +27661,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -26864,12 +27689,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -26920,12 +27748,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -26945,12 +27776,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27001,12 +27835,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27026,12 +27863,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27082,12 +27922,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27107,12 +27950,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27163,12 +28009,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27188,12 +28037,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27244,12 +28096,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27280,12 +28135,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27336,12 +28194,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27372,12 +28233,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27428,12 +28292,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27453,12 +28320,15 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27509,12 +28379,15 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27545,12 +28418,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27619,12 +28495,15 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27648,12 +28527,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -27723,12 +28605,15 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27752,12 +28637,15 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -27803,12 +28691,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27837,12 +28728,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27890,12 +28784,15 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -27927,12 +28824,15 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -27980,12 +28880,15 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28017,12 +28920,15 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28083,12 +28989,15 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28119,12 +29028,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28215,12 +29127,15 @@ internal static class TestCases
                                 /* 25 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28251,12 +29166,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28311,12 +29229,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28347,12 +29268,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28407,12 +29331,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28443,12 +29370,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28503,12 +29433,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28539,12 +29472,15 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28599,12 +29535,15 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28635,12 +29574,15 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28707,12 +29649,15 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28749,12 +29694,15 @@ internal static class TestCases
                                 /* 08 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -28819,10 +29767,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -28839,7 +29788,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28866,6 +29817,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -28879,7 +29831,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -28946,10 +29900,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -28969,7 +29924,9 @@ internal static class TestCases
                             [
                                 "x",
                                 "y"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -28996,6 +29953,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29009,7 +29967,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -29082,10 +30042,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29111,7 +30072,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29145,6 +30108,7 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29159,7 +30123,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -29242,10 +30208,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29274,7 +30241,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29301,6 +30270,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29314,7 +30284,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -29396,10 +30368,11 @@ internal static class TestCases
                             [
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 02 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 02 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29428,7 +30401,9 @@ internal static class TestCases
                             ],
                             [
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29455,6 +30430,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -29468,7 +30444,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -29541,10 +30519,11 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -29566,7 +30545,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29617,6 +30598,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -29634,7 +30616,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -29711,10 +30695,11 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 10 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 10 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -29730,7 +30715,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29785,6 +30772,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             1,
+                            2,
                             [
                             ],
                             [
@@ -29800,7 +30788,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -29872,10 +30862,11 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 7),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -29893,7 +30884,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -29945,6 +30938,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -29962,7 +30956,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -30047,10 +31043,11 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 08 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 10 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 10 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -30068,7 +31065,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -30141,6 +31140,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             1,
+                            1,
                             [
                             ],
                             [
@@ -30158,7 +31158,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -30244,10 +31246,11 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.LoadConst, 5),
                                 /* 10 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 11 */ new LowLevelOperation(Opcode.PrintChar, 0),
-                                /* 12 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 12 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -30263,7 +31266,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -30313,6 +31318,7 @@ internal static class TestCases
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -30328,7 +31334,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -30407,10 +31415,11 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 06 */ new LowLevelOperation(Opcode.Add, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.StoreVariable, 0),
-                                /* 08 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 08 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -30427,7 +31436,9 @@ internal static class TestCases
                             ],
                             [
                                 "a"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -30486,6 +31497,7 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -30502,7 +31514,9 @@ internal static class TestCases
                             ],
                             [
                                 "a"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -30570,10 +31584,11 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -30589,7 +31604,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -30645,6 +31662,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             1,
+                            2,
                             [
                             ],
                             [
@@ -30660,7 +31678,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -30759,10 +31779,11 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 1),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -30790,14 +31811,16 @@ internal static class TestCases
                                         /* 04 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 05 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 06 */ new LowLevelOperation(Opcode.Add, 0),
-                                        /* 07 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 07 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 08 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     3,
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -30882,6 +31905,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             1,
+                            2,
                             [
                             ],
                             [
@@ -30909,7 +31933,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -31000,10 +32026,11 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31017,7 +32044,7 @@ internal static class TestCases
                                         /* 04 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 05 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 06 */ new LowLevelOperation(Opcode.Add, 0),
-                                        /* 07 */ new LowLevelOperation(Opcode.Call, 1),
+                                        /* 07 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                         /* 08 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     3,
@@ -31036,7 +32063,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -31081,6 +32110,7 @@ internal static class TestCases
                                 /* 03 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31102,7 +32132,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -31200,10 +32232,11 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31217,7 +32250,7 @@ internal static class TestCases
                                         /* 04 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                         /* 05 */ new LowLevelOperation(Opcode.Add, 0),
                                         /* 06 */ new LowLevelOperation(Opcode.Add, 0),
-                                        /* 07 */ new LowLevelOperation(Opcode.Call, 1),
+                                        /* 07 */ new LowLevelOperation(Opcode.CallUnresolved, 1),
                                         /* 08 */ new LowLevelOperation(Opcode.Return, 1)
                                     ],
                                     3,
@@ -31234,7 +32267,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -31340,6 +32375,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             2,
+                            2,
                             [
                             ],
                             [
@@ -31369,7 +32405,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -31441,10 +32479,11 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.PrintChar, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31467,7 +32506,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -31516,6 +32557,7 @@ internal static class TestCases
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31530,7 +32572,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null,
@@ -31603,10 +32647,11 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.Pop, 0),
-                                /* 04 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 04 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31621,7 +32666,7 @@ internal static class TestCases
                                 new LowLevelUserDefinedOperator(
                                     new OperatorDefinition(Name: "op", NumOperands: 0),
                                     [
-                                        /* 00 */ new LowLevelOperation(Opcode.Call, 0),
+                                        /* 00 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                         /* 01 */ new LowLevelOperation(Opcode.Return, 0)
                                     ],
                                     1,
@@ -31629,7 +32674,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             ExpectedWhenOptimized:
@@ -31663,6 +32710,7 @@ internal static class TestCases
                                 /* 01 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31685,7 +32733,9 @@ internal static class TestCases
                             ],
                             [
                                 null
-                            ]
+                            ],
+                            false,
+                            false
                         )
                 ),
             SkipTypes: null
@@ -31789,12 +32839,13 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadVariable, 1),
                                 /* 08 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -31828,7 +32879,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -31909,6 +32962,7 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -31934,7 +32988,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -32038,12 +33094,13 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadVariable, 1),
                                 /* 08 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32077,7 +33134,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -32158,6 +33217,7 @@ internal static class TestCases
                                 /* 06 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -32183,7 +33243,9 @@ internal static class TestCases
                             [
                                 "y",
                                 "x"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -32302,7 +33364,7 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -32313,6 +33375,7 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32354,7 +33417,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -32445,6 +33510,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32470,7 +33536,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -32589,7 +33657,7 @@ internal static class TestCases
                                 /* 02 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 03 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 05 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 05 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 07 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 08 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -32600,6 +33668,7 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32641,7 +33710,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -32732,6 +33803,7 @@ internal static class TestCases
                                 /* 07 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32757,7 +33829,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -32863,7 +33937,7 @@ internal static class TestCases
                                 /* 00 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 01 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 02 */ new LowLevelOperation(Opcode.Input, 0),
-                                /* 03 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 03 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 04 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 05 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 06 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -32874,6 +33948,7 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -32907,7 +33982,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -33012,6 +34089,7 @@ internal static class TestCases
                                 /* 13 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             1,
+                            2,
                             [
                             ],
                             [
@@ -33033,7 +34111,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -33156,12 +34236,13 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 12 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 13 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 14 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 14 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 15 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 16 */ new LowLevelOperation(Opcode.LoadVariable, 2),
                                 /* 17 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -33196,7 +34277,9 @@ internal static class TestCases
                                 "y",
                                 "x",
                                 "z"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -33286,6 +34369,7 @@ internal static class TestCases
                                 /* 09 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            1,
                             [
                             ],
                             [
@@ -33312,7 +34396,9 @@ internal static class TestCases
                                 "y",
                                 "x",
                                 "z"
-                            ]
+                            ],
+                            false,
+                            true
                         )
                 ),
             SkipTypes: null
@@ -33460,7 +34546,7 @@ internal static class TestCases
                                 /* 16 */ new LowLevelOperation(Opcode.Mult, 0),
                                 /* 17 */ new LowLevelOperation(Opcode.LoadConst, 1),
                                 /* 18 */ new LowLevelOperation(Opcode.Add, 0),
-                                /* 19 */ new LowLevelOperation(Opcode.Call, 0),
+                                /* 19 */ new LowLevelOperation(Opcode.CallUnresolved, 0),
                                 /* 20 */ new LowLevelOperation(Opcode.Pop, 0),
                                 /* 21 */ new LowLevelOperation(Opcode.LoadConst, 0),
                                 /* 22 */ new LowLevelOperation(Opcode.LoadConst, 10),
@@ -33471,6 +34557,7 @@ internal static class TestCases
                                 /* 27 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            3,
                             [
                             ],
                             [
@@ -33512,7 +34599,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             ExpectedWhenOptimized:
@@ -33616,6 +34705,7 @@ internal static class TestCases
                                 /* 11 */ new LowLevelOperation(Opcode.Halt, 0)
                             ],
                             0,
+                            2,
                             [
                             ],
                             [
@@ -33641,7 +34731,9 @@ internal static class TestCases
                                     0)
                             ],
                             [
-                            ]
+                            ],
+                            true,
+                            true
                         )
                 ),
             SkipTypes: null

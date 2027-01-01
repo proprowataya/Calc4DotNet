@@ -38,7 +38,7 @@ internal static class Program
             var parameters = benchmark.Parameters.Items;
 
             // Skip interpreted execution of the self-hosted program because it takes too long to benchmark.
-            return name is nameof(BenchmarkBase<>.RunInterpreted)
+            return name is nameof(BenchmarkBase<>.RunInterpreted) or nameof(BenchmarkBase<>.RunTieredInterpreted)
                 && parameters.Any(p => p.Value is BenchmarkSource { Name: BenchmarkSource.SelfHostedName });
         }
     }
@@ -47,10 +47,22 @@ internal static class Program
 public abstract class BenchmarkBase<TNumber>
     where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
 {
+    protected enum OptimizationMode
+    {
+        // Optimize user-defined operators when execution reaches the instruction threshold.
+        Tiered,
+
+        // Optimize the entry point and user-defined operators before execution.
+        Eager,
+    }
+
     protected enum CompilationMode
     {
         // Interpret the program without compiling it.
         Disabled,
+
+        // Compile user-defined operators when execution reaches the instruction threshold.
+        Tiered,
 
         // Compile the entire module before execution.
         Eager,
@@ -75,12 +87,18 @@ public abstract class BenchmarkBase<TNumber>
     [Benchmark(Baseline = true)]
     public TNumber RunInterpreted()
     {
-        return Run(CompilationMode.Disabled);
+        return Run(OptimizationMode.Eager, CompilationMode.Disabled);
+    }
+
+    [Benchmark]
+    public TNumber RunTieredInterpreted()
+    {
+        return Run(OptimizationMode.Tiered, CompilationMode.Disabled);
     }
 
     // Measure parsing, state creation, requested optimization and compilation, and execution together.
     // Each invocation starts fresh without reusing modules or compiled code.
-    protected TNumber Run(CompilationMode compilationMode)
+    protected TNumber Run(OptimizationMode optimizationMode, CompilationMode compilationMode)
     {
         // Parse
         CompilationContext context = CompilationContext.Empty;
@@ -93,7 +111,10 @@ public abstract class BenchmarkBase<TNumber>
                                                        new MemoryIOService(Source!.StandardInput));
 
         // Optimize before execution
-        Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.All, state.Variables, state.GlobalArray);
+        if (optimizationMode == OptimizationMode.Eager)
+        {
+            Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.All, state.Variables, state.GlobalArray);
+        }
 
         // Generate low-level code
         LowLevelModule<TNumber> module = LowLevelCodeGenerator.Generate<TNumber>(op, context, LowLevelCodeGenerationOption.Default);
@@ -104,7 +125,26 @@ public abstract class BenchmarkBase<TNumber>
             return ILCompiler.Compile(module).Run(state);
         }
 
-        return LowLevelExecutor.Execute(module, state);
+        // Skip optimization when no user-defined operator needs it.
+        TieredOptimizationOption<TNumber>? optimization = null;
+        if (optimizationMode == OptimizationMode.Tiered && context.HasUnoptimizedOperators)
+        {
+            optimization = new TieredOptimizationOption<TNumber>(currentModule =>
+            {
+                // Optimize and regenerate operators without restarting the entry point.
+                Optimizer.Optimize<TNumber>(ref op, ref context, OptimizeTarget.UserDefinedOperators);
+                return LowLevelCodeGenerator.RegenerateUserDefinedOperators(currentModule, context, LowLevelCodeGenerationOption.Default);
+            });
+        }
+
+        // Skip compilation when there are no user-defined operators.
+        TieredCompilationOption<TNumber>? compilation = null;
+        if (compilationMode == CompilationMode.Tiered && !module.UserDefinedOperators.IsEmpty)
+        {
+            compilation = new TieredCompilationOption<TNumber>(new OperatorCompiler<TNumber>());
+        }
+
+        return LowLevelExecutor.Execute(module, state, optimization, compilation);
     }
 }
 
@@ -114,7 +154,13 @@ public class JitBenchmark<TNumber> : BenchmarkBase<TNumber>
     [Benchmark]
     public TNumber RunCompiled()
     {
-        return Run(CompilationMode.Eager);
+        return Run(OptimizationMode.Eager, CompilationMode.Eager);
+    }
+
+    [Benchmark]
+    public TNumber RunTiered()
+    {
+        return Run(OptimizationMode.Tiered, CompilationMode.Tiered);
     }
 }
 

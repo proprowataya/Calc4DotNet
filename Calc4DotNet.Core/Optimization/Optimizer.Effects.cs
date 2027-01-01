@@ -219,7 +219,7 @@ public static partial class Optimizer
             }
         } while (changed);
 
-        return effects.ToImmutableDictionary(static p => p.Key, static p => p.Value.ToImmutable());
+        return effects.ToImmutableDictionary(p => p.Key, p => p.Value.ToImmutable());
     }
 
     private static bool CanReach(string from,

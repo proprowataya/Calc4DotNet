@@ -5,6 +5,7 @@ using System.Text;
 using Calc4DotNet.Compiler;
 using Xunit;
 using static Calc4DotNet.Test.TestCommon;
+using CompilerSetting = Calc4DotNet.Compiler.Setting;
 
 namespace Calc4DotNet.Test;
 
@@ -26,7 +27,7 @@ public class AotCompilerTest
         /*
          * Compile
          */
-        Setting setting = new Setting(valueType, optimize);
+        CompilerSetting setting = new CompilerSetting(valueType, optimize);
         string workingDirectory = Path.Join(ExecutingDirectory, Guid.NewGuid().ToString());
         Directory.CreateDirectory(workingDirectory);
         string sourcePath = Path.Join(workingDirectory, $"{Guid.NewGuid()}.txt");
@@ -55,7 +56,7 @@ public class AotCompilerTest
         Assert.Equal(expected, result);
     }
 
-    private static void RunCompilationGeneric<TNumber>(string sourcePath, Setting setting, TNumber dummy)
+    private static void RunCompilationGeneric<TNumber>(string sourcePath, CompilerSetting setting, TNumber dummy)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
         CompilerImplementation.Run<TNumber>(sourcePath, setting);

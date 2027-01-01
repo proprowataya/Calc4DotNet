@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Diagnostics;
 using System.Numerics;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -16,6 +17,12 @@ public static class ILCompiler
     public static ICompiledModule<TNumber> Compile<TNumber>(LowLevelModule<TNumber> module)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
+        // RunAndCollect prevents dynamic PGO and can introduce an extra jump
+        // when calling compiled operators, so we use Run instead.
+        //
+        // TODO: With Run, each compilation creates an assembly that cannot be
+        // garbage-collected even after the compiled module is no longer used.
+        // This can cause memory usage to grow in long-running REPL sessions.
         AssemblyBuilder assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(AsmName, AssemblyBuilderAccess.Run);
         var (_, typeBuilder) = CompileToAssembly(module, assemblyBuilder);
         Type type = typeBuilder.CreateType()!;
@@ -29,15 +36,25 @@ public static class ILCompiler
             = assemblyBuilder.DefineDynamicModule(AsmName.Name!);
         TypeBuilder typeBuilder
             = moduleBuilder.DefineType(ClassName,
-                                       TypeAttributes.Class | TypeAttributes.Public,
+                                       TypeAttributes.Public | TypeAttributes.Class,
                                        typeof(object),
                                        [typeof(ICompiledModule<TNumber>)]);
-        // Define variables
+
+        // Define one static field per shared variable for compilation before execution.
         FieldBuilder[] fieldBuilders = new FieldBuilder[module.Variables.Length];
         for (int i = 0; i < fieldBuilders.Length; i++)
         {
             fieldBuilders[i] = typeBuilder.DefineField(GetVariableIlName(module.Variables[i], i), typeof(TNumber), FieldAttributes.Private | FieldAttributes.Static);
         }
+
+        // Create shared resources only when at least one body uses them.
+        FieldBuilder? arrayField =
+            module.UsesArray ? typeBuilder.DefineField("Array", typeof(DefaultArraySource<TNumber>), FieldAttributes.Private | FieldAttributes.Static)
+                             : null;
+        FieldBuilder? ioServiceField =
+            module.UsesIOService ? typeBuilder.DefineField("IOService", typeof(IIOService), FieldAttributes.Private | FieldAttributes.Static)
+                                 : null;
+
         // Define Run Method
         MethodBuilder runMethod
             = typeBuilder.DefineMethod(nameof(ICompiledModule<TNumber>.Run),
@@ -47,28 +64,31 @@ public static class ILCompiler
         typeBuilder.DefineMethodOverride(runMethod,
                                          typeof(ICompiledModule<TNumber>).GetMethod(nameof(ICompiledModule<TNumber>.Run))!);
 
-        // User defined methods
-        var methods = new (MethodBuilder Method, int NumOperands)[module.UserDefinedOperators.Length];
+        // Declare all operator methods before emitting bodies to support mutual recursion.
+        MethodBuilder[] methods = new MethodBuilder[module.UserDefinedOperators.Length];
         for (int i = 0; i < module.UserDefinedOperators.Length; i++)
         {
             var op = module.UserDefinedOperators[i];
-            MethodBuilder methodBuilder
-                = typeBuilder.DefineMethod(op.Definition.Name,
-                                           MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig,
-                                           typeof(TNumber),
-                                           Enumerable.Repeat(typeof(TNumber), op.Definition.NumOperands).Append(typeof(IEvaluationState<TNumber>)).ToArray());
-            methods[i] = (methodBuilder, op.Definition.NumOperands);
+            methods[i] = typeBuilder.DefineMethod(op.Definition.Name,
+                                                  MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig,
+                                                  typeof(TNumber),
+                                                  Enumerable.Repeat(typeof(TNumber), op.Definition.NumOperands).ToArray());
         }
 
-        EmitIL(module, fieldBuilders, runMethod, methods);
+        EmitIL(module, fieldBuilders, runMethod, methods, arrayField, ioServiceField);
         return (moduleBuilder, typeBuilder);
     }
 
-    private static void EmitIL<TNumber>(LowLevelModule<TNumber> module, FieldBuilder[] fieldBuilders, MethodBuilder runMethod, (MethodBuilder Method, int NumOperands)[] methods)
+    private static void EmitIL<TNumber>(LowLevelModule<TNumber> module,
+                                        FieldBuilder[] fieldBuilders,
+                                        MethodBuilder runMethod,
+                                        MethodBuilder[] methods,
+                                        FieldBuilder? arrayField,
+                                        FieldBuilder? ioServiceField)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
         // Emit Main(Run) operator
-        EmitILCore(module, module.EntryPoint, module.EntryPointLocalCount, fieldBuilders, runMethod, 0, methods, isMain: true);
+        EmitILCore(module, module.EntryPoint, module.EntryPointLocalCount, fieldBuilders, runMethod, 0, methods, arrayField, ioServiceField, isMain: true);
 
         // Emit user-defined operators
         for (int i = 0; i < module.UserDefinedOperators.Length; i++)
@@ -77,39 +97,42 @@ public static class ILCompiler
                        module.UserDefinedOperators[i].Operations,
                        module.UserDefinedOperators[i].LocalCount,
                        fieldBuilders,
-                       methods[i].Method,
-                       methods[i].NumOperands,
+                       methods[i],
+                       module.UserDefinedOperators[i].Definition.NumOperands,
                        methods,
+                       arrayField,
+                       ioServiceField,
                        isMain: false);
         }
     }
 
-    private static void EmitILCore<TNumber>(LowLevelModule<TNumber> module, ImmutableArray<LowLevelOperation> operations, int localCount, FieldBuilder[] fieldBuilders, MethodBuilder method, int numOperands, (MethodBuilder Method, int NumOperands)[] methods, bool isMain)
+    internal static void EmitILCore<TNumber>(LowLevelModule<TNumber> module,
+                                             ImmutableArray<LowLevelOperation> operations,
+                                             int localCount,
+                                             FieldBuilder[] fieldBuilders,
+                                             MethodBuilder method,
+                                             int numOperands,
+                                             MethodBuilder[] methods,
+                                             FieldBuilder? arrayField,
+                                             FieldBuilder? ioServiceField,
+                                             bool isMain,
+                                             FieldBuilder? variablesField = null)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
+        // Run is an instance method, so argument zero is this.
+        const int MainStateArgumentIndex = 1;
+
         /* Locals */
         ILGenerator il = method.GetILGenerator();
         Label[] labels = new Label[operations.Length];
         Label methodEnd = il.DefineLabel();
         LocalBuilder[] letLocals = new LocalBuilder[localCount];
+        bool clearResources = isMain && (arrayField is not null || ioServiceField is not null);
         LocalBuilder? value = null, index = null, character = null;
         LocalBuilder? checkedLeft = null, checkedRight = null;
-        int stateIndex = numOperands + (isMain ? 1 : 0);
 
         /* Local method */
         int RestoreMethodParameterIndex(int value) => numOperands - value;
-
-        void EmitLoadArraySource()
-        {
-            il.Emit(OpCodes.Ldarg_S, stateIndex);
-            il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.GlobalArray))!.GetGetMethod()!);
-        }
-
-        void EmitLoadIOService()
-        {
-            il.Emit(OpCodes.Ldarg_S, stateIndex);
-            il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.IOService))!.GetGetMethod()!);
-        }
 
         /* Start emit code */
 
@@ -123,30 +146,63 @@ public static class ILCompiler
             letLocals[i] = il.DeclareLocal(typeof(TNumber));
         }
 
-        if (isMain && module.Variables.Length > 0)
+        if (clearResources)
         {
-            // Restore all variables from state
-            il.Emit(OpCodes.Ldarg_S, stateIndex);
-            il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.Variables))!.GetGetMethod()!);
+            il.BeginExceptionBlock();
+        }
 
-            for (int i = 0; i < module.Variables.Length; i++)
+        if (isMain)
+        {
+            if (arrayField is not null)
             {
-                if (i < module.Variables.Length - 1)
-                {
-                    il.Emit(OpCodes.Dup);
-                }
+                // Share a supported array with all generated operators.
+                il.EmitLdarg(MainStateArgumentIndex);
+                il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.GlobalArray))!.GetGetMethod()!);
+                il.Emit(OpCodes.Isinst, typeof(DefaultArraySource<TNumber>));
+                il.Emit(OpCodes.Dup);
+                Label supportedArray = il.DefineLabel();
+                il.Emit(OpCodes.Brtrue, supportedArray);
+                il.Emit(OpCodes.Pop);
+                il.Emit(OpCodes.Ldstr, $"Compiled execution only supports {nameof(DefaultArraySource<TNumber>)}.");
+                il.Emit(OpCodes.Newobj, typeof(InvalidOperationException).GetConstructor([typeof(string)])!);
+                il.Emit(OpCodes.Throw);
+                il.MarkLabel(supportedArray);
+                il.Emit(OpCodes.Stsfld, arrayField);
+            }
 
-                if (module.Variables[i] is string notnullName)
-                {
-                    il.Emit(OpCodes.Ldstr, notnullName);
-                }
-                else
-                {
-                    il.Emit(OpCodes.Ldnull);
-                }
+            if (ioServiceField is not null)
+            {
+                // Share the input/output service with all generated operators.
+                il.EmitLdarg(MainStateArgumentIndex);
+                il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.IOService))!.GetGetMethod()!);
+                il.Emit(OpCodes.Stsfld, ioServiceField);
+            }
 
-                il.Emit(OpCodes.Callvirt, typeof(IVariableSource<TNumber>).GetMethod("get_Item", [typeof(string)])!);
-                il.Emit(OpCodes.Stsfld, fieldBuilders[i]);
+            if (module.Variables.Length > 0)
+            {
+                // Load variable values from the evaluation state into static fields.
+                il.EmitLdarg(MainStateArgumentIndex);
+                il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.Variables))!.GetGetMethod()!);
+
+                for (int i = 0; i < module.Variables.Length; i++)
+                {
+                    if (i < module.Variables.Length - 1)
+                    {
+                        il.Emit(OpCodes.Dup);
+                    }
+
+                    if (module.Variables[i] is string notnullName)
+                    {
+                        il.Emit(OpCodes.Ldstr, notnullName);
+                    }
+                    else
+                    {
+                        il.Emit(OpCodes.Ldnull);
+                    }
+
+                    il.Emit(OpCodes.Callvirt, typeof(IVariableSource<TNumber>).GetMethod("get_Item", [typeof(string)])!);
+                    il.Emit(OpCodes.Stsfld, fieldBuilders[i]);
+                }
             }
         }
 
@@ -183,19 +239,43 @@ public static class ILCompiler
                     il.Emit(OpCodes.Stloc, letLocals[op.Value]);
                     break;
                 case Opcode.LoadVariable:
-                    il.Emit(OpCodes.Ldsfld, fieldBuilders[op.Value]);
+                    // Use variablesField for the interpreter's shared variable array.
+                    // Otherwise, use one static field from fieldBuilders for each variable.
+                    if (variablesField is not null)
+                    {
+                        il.Emit(OpCodes.Ldsfld, variablesField);
+                        il.EmitLdc((int)op.Value);
+                        il.Emit(OpCodes.Ldelem, typeof(TNumber));
+                    }
+                    else
+                    {
+                        il.Emit(OpCodes.Ldsfld, fieldBuilders[op.Value]);
+                    }
                     break;
                 case Opcode.StoreVariable:
                     il.Emit(OpCodes.Dup);
-                    il.Emit(OpCodes.Stsfld, fieldBuilders[op.Value]);
+                    if (variablesField is not null)
+                    {
+                        value ??= il.DeclareLocal(typeof(TNumber));
+                        il.Emit(OpCodes.Stloc, value);
+                        il.Emit(OpCodes.Ldsfld, variablesField);
+                        il.EmitLdc((int)op.Value);
+                        il.Emit(OpCodes.Ldloc, value);
+                        il.Emit(OpCodes.Stelem, typeof(TNumber));
+                    }
+                    else
+                    {
+                        il.Emit(OpCodes.Stsfld, fieldBuilders[op.Value]);
+                    }
                     break;
                 case Opcode.LoadArrayElement:
                     index ??= il.DeclareLocal(typeof(TNumber));
                     il.Emit(OpCodes.Stloc, index);
 
-                    EmitLoadArraySource();
+                    Debug.Assert(arrayField is not null);
+                    il.Emit(OpCodes.Ldsfld, arrayField);
                     il.Emit(OpCodes.Ldloc, index);
-                    il.Emit(OpCodes.Callvirt, typeof(IArraySource<TNumber>).GetMethod("get_Item", [typeof(TNumber)])!);
+                    il.Emit(OpCodes.Call, typeof(DefaultArraySource<TNumber>).GetMethod("get_Item", [typeof(TNumber)])!);
                     break;
                 case Opcode.StoreArrayElement:
                     value ??= il.DeclareLocal(typeof(TNumber));
@@ -204,14 +284,16 @@ public static class ILCompiler
                     il.Emit(OpCodes.Stloc, index);
                     il.Emit(OpCodes.Stloc, value);
 
-                    EmitLoadArraySource();
+                    Debug.Assert(arrayField is not null);
+                    il.Emit(OpCodes.Ldsfld, arrayField);
                     il.Emit(OpCodes.Ldloc, index);
                     il.Emit(OpCodes.Ldloc, value);
-                    il.Emit(OpCodes.Callvirt, typeof(IArraySource<TNumber>).GetMethod("set_Item", [typeof(TNumber), typeof(TNumber)])!);
+                    il.Emit(OpCodes.Call, typeof(DefaultArraySource<TNumber>).GetMethod("set_Item", [typeof(TNumber), typeof(TNumber)])!);
                     il.Emit(OpCodes.Ldloc, value);
                     break;
                 case Opcode.Input:
-                    EmitLoadIOService();
+                    Debug.Assert(ioServiceField is not null);
+                    il.Emit(OpCodes.Ldsfld, ioServiceField);
                     il.Emit(OpCodes.Callvirt, typeof(IIOService).GetMethod(nameof(IIOService.GetChar))!);
                     il.EmitConvToINumber<int, TNumber>();
                     break;
@@ -220,7 +302,8 @@ public static class ILCompiler
                     il.EmitConvToINumber<TNumber, char>();
                     il.Emit(OpCodes.Stloc, character);
 
-                    EmitLoadIOService();
+                    Debug.Assert(ioServiceField is not null);
+                    il.Emit(OpCodes.Ldsfld, ioServiceField);
                     il.Emit(OpCodes.Ldloc, character);
                     il.Emit(OpCodes.Callvirt, typeof(IIOService).GetMethod(nameof(IIOService.PrintChar))!);
                     il.EmitLdc(TNumber.Zero);
@@ -331,10 +414,6 @@ public static class ILCompiler
                     il.Emit(OpCodes.Call, GetInterfaceMethod(typeof(IComparisonOperators<TNumber, TNumber, bool>), "op_GreaterThanOrEqual"));
                     il.Emit(OpCodes.Brtrue, labels[op.Value + 1]);
                     break;
-                case Opcode.Call:
-                    il.Emit(OpCodes.Ldarg_S, stateIndex);
-                    il.Emit(OpCodes.Call, methods[op.Value].Method);
-                    break;
                 case Opcode.Return:
                     il.Emit(OpCodes.Ret);
                     break;
@@ -345,6 +424,21 @@ public static class ILCompiler
                     }
                     il.Emit(OpCodes.Br, methodEnd);
                     break;
+                case Opcode.CallUnresolved:
+                    il.Emit(OpCodes.Call, methods[op.Value]);
+                    break;
+                case Opcode.TailCallUnresolved:
+                    // Self tail calls reuse the current method after updating its arguments.
+                    if (isMain || !ReferenceEquals(methods[op.Value], method))
+                    {
+                        throw new InvalidOperationException("TailCall only supports self recursion.");
+                    }
+                    il.Emit(OpCodes.Br, labels[0]);
+                    break;
+                case Opcode.Call:
+                case Opcode.CallJit:
+                case Opcode.TailCall:
+                case Opcode.TailCallJit:
                 case Opcode.Lavel:
                 default:
                     throw new InvalidOperationException();
@@ -357,8 +451,8 @@ public static class ILCompiler
 
             if (module.Variables.Length > 0)
             {
-                // Save all variables to state
-                il.Emit(OpCodes.Ldarg_S, stateIndex);
+                // Store variable values from static fields in the evaluation state.
+                il.EmitLdarg(MainStateArgumentIndex);
                 il.Emit(OpCodes.Callvirt, typeof(IEvaluationState<TNumber>).GetProperty(nameof(IEvaluationState<TNumber>.Variables))!.GetGetMethod()!);
 
                 for (int i = 0; i < module.Variables.Length; i++)
@@ -380,6 +474,28 @@ public static class ILCompiler
                     il.Emit(OpCodes.Ldsfld, fieldBuilders[i]);
                     il.Emit(OpCodes.Callvirt, typeof(IVariableSource<TNumber>).GetMethod("set_Item", [typeof(string), typeof(TNumber)])!);
                 }
+            }
+
+            if (clearResources)
+            {
+                LocalBuilder result = il.DeclareLocal(typeof(TNumber));
+                il.Emit(OpCodes.Stloc, result);
+
+                // Release shared resources on both normal and exceptional completion.
+                il.BeginFinallyBlock();
+                if (arrayField is not null)
+                {
+                    il.Emit(OpCodes.Ldnull);
+                    il.Emit(OpCodes.Stsfld, arrayField);
+                }
+                if (ioServiceField is not null)
+                {
+                    il.Emit(OpCodes.Ldnull);
+                    il.Emit(OpCodes.Stsfld, ioServiceField);
+                }
+                il.EndExceptionBlock();
+
+                il.Emit(OpCodes.Ldloc, result);
             }
 
             il.Emit(OpCodes.Ret);

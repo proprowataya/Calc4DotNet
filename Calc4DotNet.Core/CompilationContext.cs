@@ -41,6 +41,9 @@ public sealed class CompilationContext
     public IEnumerable<OperatorImplement> OperatorImplements =>
         userDefinedOperators.Values.OrderBy(implement => implement.Definition.Name);
 
+    public bool HasUnoptimizedOperators =>
+        userDefinedOperators.Values.Any(implement => implement is ResolvedOperatorImplement { IsOptimized: false });
+
     public OperatorImplement LookupOperatorImplement(string name)
     {
         return this.userDefinedOperators[name];

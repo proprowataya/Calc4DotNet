@@ -40,22 +40,24 @@ dotnet run --configuration Release --project Calc4DotNet
 
 Calc4 works as a REPL. Please input what you want to evaluate.
 
+By default, Calc4 starts with interpretation and applies optimization and just-in-time (JIT) compilation to user-defined operators during execution as needed. These are called tiered optimization and tiered compilation, respectively.
+
 ```
 $ dotnet run --configuration Release --project Calc4DotNet
 Calc4 REPL
     Integer type: System.Int64
-    Executor: JIT
-    Optimize: on
+    Compilation: Tiered
+    Optimization: Tiered
 
 > 1+2
 
 3
-Elapsed: 00:00:00.0203923
+Elapsed: 00:00:00.0136987
 
 > D[fib|n|n <= 1 ? n ? (n - 1){fib} + (n - 2){fib}] 38{fib}
 
 39088169
-Elapsed: 00:00:00.2263669
+Elapsed: 00:00:00.1229981
 ```
 
 ## Running Calc4 Source Files
@@ -66,13 +68,20 @@ If you pass file paths instead of starting the REPL, they are executed as script
 dotnet run --configuration Release --project Calc4DotNet -- path/to/source.txt
 ```
 
-Run with `--help` to see the full list of CLI options. Inside the REPL, the following commands toggle settings without restarting.
+Run with `--help` to see the full list of CLI options. Inside the REPL, the following commands change settings without restarting.
 
 | Command | Effect |
 | --- | --- |
-| `#dump on`, `#dump off` | Toggle dumping the AST and bytecode for each input |
-| `#optimize on`, `#optimize off` | Toggle the optimizer |
+| `#dump on`, `#dump off` | Toggle dumping the abstract syntax trees and bytecode before execution and after tiered optimization |
+| `#compile 0` | Disable JIT compilation |
+| `#compile 1` | Perform JIT compilation during execution as needed (default) |
+| `#compile 2` | Perform JIT compilation before execution |
+| `#optimize 0` | Disable optimization |
+| `#optimize 1` | Optimize during execution as needed (default) |
+| `#optimize 2` | Optimize before execution |
 | `#reset` | Discard all REPL state, including user-defined operators, variables, and arrays |
+
+The `#compile` commands require JIT compilation support. Neither `-J2` nor `#compile 2` can be combined with `-O1` or `#optimize 1`.
 
 ## Numeric Types
 

@@ -5,12 +5,16 @@ namespace Calc4DotNet;
 internal static class CommandLineArgs
 {
     public const string Help = "--help";
-    public const string EnableJit = "--enable-jit";
-    public const string DisableJit = "--disable-jit";
     public const string IntegerSize = "--size";
     public const string IntegerSizeShort = "-s";
-    public const string EnableOptimization = "-O1";
-    public const string DisableOptimization = "-O0";
+#if !NO_JIT_COMPILER
+    public const string DisabledCompilation = "-J0";
+    public const string TieredCompilation = "-J1";
+    public const string EagerCompilation = "-J2";
+#endif
+    public const string DisabledOptimization = "-O0";
+    public const string TieredOptimization = "-O1";
+    public const string EagerOptimization = "-O2";
     public const string DumpProgram = "--dump";
     public const string InfinitePrecisionInteger = "inf";
 }
@@ -28,24 +32,43 @@ Options:
     size: 32, 64 (default), 128, inf (meaning infinite-precision or arbitrary-precision)
 " +
 #if !NO_JIT_COMPILER
-$@"{CommandLineArgs.DisableJit}
+$@"{CommandLineArgs.DisabledCompilation}
     Disable JIT compilation
-{CommandLineArgs.EnableJit}
-    Enable JIT compilation (default)
+{CommandLineArgs.TieredCompilation}
+    Perform JIT compilation during execution as needed (default)
+{CommandLineArgs.EagerCompilation}
+    Perform JIT compilation before execution
+    Requires {CommandLineArgs.DisabledOptimization} or {CommandLineArgs.EagerOptimization}. The default {CommandLineArgs.TieredOptimization} cannot be combined with {CommandLineArgs.EagerCompilation}.
 " +
 #endif
-$@"{CommandLineArgs.DisableOptimization}
+$@"{CommandLineArgs.DisabledOptimization}
     Disable optimization
-{CommandLineArgs.EnableOptimization}
-    Enable optimization (default)
+{CommandLineArgs.TieredOptimization}
+    Optimize during execution as needed (default)
+{CommandLineArgs.EagerOptimization}
+    Optimize before execution
 {CommandLineArgs.DumpProgram}
-    Dump the given program's structures such as an abstract syntax tree
+    Dump the program structures before execution and after tiered optimization
 
 During the Repl mode, the following commands are available:
     {ReplCommand.DumpOff}
-    {ReplCommand.DumpOn}
-    {ReplCommand.OptimizeOff}
-    {ReplCommand.OptimizeOn}
+    {ReplCommand.DumpOn} (equivalent to {CommandLineArgs.DumpProgram})
+" +
+#if !NO_JIT_COMPILER
+$@"    {ReplCommand.DisabledCompilation} (equivalent to {CommandLineArgs.DisabledCompilation})
+    {ReplCommand.TieredCompilation} (equivalent to {CommandLineArgs.TieredCompilation})
+    {ReplCommand.EagerCompilation} (equivalent to {CommandLineArgs.EagerCompilation})
+        Cannot be combined with {ReplCommand.TieredOptimization}.
+" +
+#endif
+$@"    {ReplCommand.DisabledOptimization} (equivalent to {CommandLineArgs.DisabledOptimization})
+    {ReplCommand.TieredOptimization} (equivalent to {CommandLineArgs.TieredOptimization})
+" +
+#if !NO_JIT_COMPILER
+$@"        Cannot be combined with {ReplCommand.EagerCompilation}.
+" +
+#endif
+$@"    {ReplCommand.EagerOptimization} (equivalent to {CommandLineArgs.EagerOptimization})
     {ReplCommand.Reset}";
 
     public static string GetHelp() => HelpText;
@@ -53,13 +76,13 @@ During the Repl mode, the following commands are available:
     public static (Setting Setting, string[] SourcePaths, bool PrintHelp) Parse(string[] args)
     {
         Type numberType = typeof(Int64);
-        ExecutorType executorType =
+        CompilationMode compilationMode =
 #if !NO_JIT_COMPILER
-            ExecutorType.JIT;
+            CompilationMode.Tiered;
 #else
-            ExecutorType.LowLevel;
+            CompilationMode.Disabled;
 #endif
-        bool optimize = true;
+        OptimizationMode optimizationMode = OptimizationMode.Tiered;
         bool dump = false;
         List<string> sourcePaths = [];
         bool printHelp = false;
@@ -81,14 +104,6 @@ During the Repl mode, the following commands are available:
                 case CommandLineArgs.Help:
                     printHelp = true;
                     break;
-#if !NO_JIT_COMPILER
-                case CommandLineArgs.EnableJit:
-                    executorType = ExecutorType.JIT;
-                    break;
-                case CommandLineArgs.DisableJit:
-                    executorType = ExecutorType.LowLevel;
-                    break;
-#endif
                 case CommandLineArgs.IntegerSize:
                 case CommandLineArgs.IntegerSizeShort:
                     numberType = GetNextArgument() switch
@@ -100,22 +115,48 @@ During the Repl mode, the following commands are available:
                         var arg => throw new CommandLineArgsParseException($"Type \"{arg}\" is not supported."),
                     };
                     break;
-                case CommandLineArgs.EnableOptimization:
-                    optimize = true;
+#if !NO_JIT_COMPILER
+                case CommandLineArgs.DisabledCompilation:
+                    compilationMode = CompilationMode.Disabled;
                     break;
-                case CommandLineArgs.DisableOptimization:
-                    optimize = false;
+                case CommandLineArgs.TieredCompilation:
+                    compilationMode = CompilationMode.Tiered;
+                    break;
+                case CommandLineArgs.EagerCompilation:
+                    compilationMode = CompilationMode.Eager;
+                    break;
+#endif
+                case CommandLineArgs.DisabledOptimization:
+                    optimizationMode = OptimizationMode.Disabled;
+                    break;
+                case CommandLineArgs.TieredOptimization:
+                    optimizationMode = OptimizationMode.Tiered;
+                    break;
+                case CommandLineArgs.EagerOptimization:
+                    optimizationMode = OptimizationMode.Eager;
                     break;
                 case CommandLineArgs.DumpProgram:
                     dump = true;
                     break;
                 default:
+                    if (args[i].StartsWith('-'))
+                    {
+                        throw new CommandLineArgsParseException($"Option \"{args[i]}\" is not supported.");
+                    }
                     sourcePaths.Add(args[i]);
                     break;
             }
         }
 
-        return (new Setting(numberType, executorType, optimize, dump), sourcePaths.ToArray(), printHelp);
+#if !NO_JIT_COMPILER
+        // Validate the final combination after later arguments have overridden earlier settings.
+        if (compilationMode == CompilationMode.Eager && optimizationMode == OptimizationMode.Tiered)
+        {
+            throw new CommandLineArgsParseException($"Options \"{CommandLineArgs.TieredOptimization}\" and \"{CommandLineArgs.EagerCompilation}\" cannot be combined. Use \"{CommandLineArgs.DisabledOptimization}\" or \"{CommandLineArgs.EagerOptimization}\" with \"{CommandLineArgs.EagerCompilation}\".");
+        }
+#endif
+
+        return (new Setting(numberType, compilationMode, optimizationMode, dump), sourcePaths.ToArray(), printHelp);
     }
 }
 

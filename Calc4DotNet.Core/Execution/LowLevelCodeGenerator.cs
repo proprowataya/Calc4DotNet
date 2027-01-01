@@ -10,22 +10,90 @@ public static class LowLevelCodeGenerator
     public static LowLevelModule<TNumber> Generate<TNumber>(IOperator op, CompilationContext context, LowLevelCodeGenerationOption option)
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
+        // Generate one module containing the entry point and all user-defined operators.
+        // All bodies use the same constant table and variable indices.
         List<TNumber> constTable = [];
-        Dictionary<OperatorDefinition, int> operatorLabels = [];
         Dictionary<ValueBox<string>, int> variableIndices = [];
-        var userDefinedOperators = ImmutableArray.CreateBuilder<LowLevelUserDefinedOperator>();
+        var userDefinedOperators = GenerateUserDefinedOperators<TNumber>(context.OperatorImplements.ToArray(),
+                                                                         option,
+                                                                         constTable,
+                                                                         variableIndices,
+                                                                         out bool usesArray,
+                                                                         out bool usesIOService,
+                                                                         out var operatorLabels);
 
-        // Initialize operatorLabels
-        int index = 0;
-        foreach (var implement in context.OperatorImplements)
-        {
-            operatorLabels[implement.Definition] = index++;
-        }
+        // Generate the top-level expression as the module's entry point.
+        var visitor = new Visitor<TNumber>(option, constTable, operatorLabels, null, variableIndices);
+        visitor.Generate(op);
 
-        // Generate user-defined operators' codes
-        foreach (var implement in context.OperatorImplements)
+        return new LowLevelModule<TNumber>(visitor.Operations.ToImmutableArray(),
+                                           visitor.LocalCount,
+                                           visitor.MaxStackSize,
+                                           constTable.ToImmutableArray(),
+                                           userDefinedOperators,
+                                           CreateVariableNamesByIndex(variableIndices),
+                                           usesArray || visitor.UsesArray,
+                                           usesIOService || visitor.UsesIOService);
+    }
+
+    // Generate new low-level instructions from the user-defined operator bodies in context.
+    // Return a new module containing those instructions and the original entry point.
+    // Preserve existing constant, variable, and operator indices so suspended execution can resume.
+    // New constants are appended, and no new shared variables may be introduced.
+    public static LowLevelModule<TNumber> RegenerateUserDefinedOperators<TNumber>(LowLevelModule<TNumber> originalModule,
+                                                                                  CompilationContext context,
+                                                                                  LowLevelCodeGenerationOption option)
+        where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
+    {
+        // Active frames still use the original constant and variable indices.
+        List<TNumber> constTable = new(originalModule.ConstTable);
+        var variableIndices = originalModule.Variables.Select((name, index) => (Name: ValueBox.Create(name), Index: index))
+                                                      .ToDictionary(pair => pair.Name, pair => pair.Index);
+
+        // Match updated operator definitions to their original indices.
+        var implements = originalModule.UserDefinedOperators.Select(op => context.LookupOperatorImplement(op.Definition.Name)).ToArray();
+        var userDefinedOperators = GenerateUserDefinedOperators<TNumber>(implements,
+                                                                         option,
+                                                                         constTable,
+                                                                         variableIndices,
+                                                                         out bool usesArray,
+                                                                         out bool usesIOService,
+                                                                         out _);
+
+        // Optimization must not introduce new shared variables.
+        Debug.Assert(variableIndices.Count == originalModule.Variables.Length);
+
+        // The entry point and active operator frames may still use the original resources.
+        return new LowLevelModule<TNumber>(originalModule.EntryPoint,
+                                           originalModule.EntryPointLocalCount,
+                                           originalModule.EntryPointMaxStackSize,
+                                           constTable.ToImmutableArray(),
+                                           userDefinedOperators,
+                                           originalModule.Variables,
+                                           originalModule.UsesArray || usesArray,
+                                           originalModule.UsesIOService || usesIOService);
+    }
+
+    private static ImmutableArray<LowLevelUserDefinedOperator> GenerateUserDefinedOperators<TNumber>(IReadOnlyList<OperatorImplement> implements,
+                                                                                                     LowLevelCodeGenerationOption option,
+                                                                                                     List<TNumber> constTable,
+                                                                                                     Dictionary<ValueBox<string>, int> variableIndices,
+                                                                                                     out bool usesArray,
+                                                                                                     out bool usesIOService,
+                                                                                                     out Dictionary<OperatorDefinition, int> operatorLabels)
+        where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
+    {
+        // Assign all operator indices before generating bodies to support mutual recursion.
+        operatorLabels = implements.Select((implement, index) => (implement.Definition, Index: index))
+                                   .ToDictionary(pair => pair.Definition, pair => pair.Index);
+        var userDefinedOperators = ImmutableArray.CreateBuilder<LowLevelUserDefinedOperator>(implements.Count);
+        usesArray = false;
+        usesIOService = false;
+
+        // Emit bodies in the same order as their assigned indices.
+        foreach (var implement in implements)
         {
-            var visitor = new Visitor<TNumber>(context, option, constTable, operatorLabels, implement.Definition, variableIndices);
+            var visitor = new Visitor<TNumber>(option, constTable, operatorLabels, implement.Definition, variableIndices);
 
             var resolved = implement as ResolvedOperatorImplement;
             Debug.Assert(resolved is not null);
@@ -38,34 +106,24 @@ public static class LowLevelCodeGenerator
                                                                      visitor.Operations.ToImmutableArray(),
                                                                      visitor.MaxStackSize,
                                                                      visitor.LocalCount));
+            usesArray |= visitor.UsesArray;
+            usesIOService |= visitor.UsesIOService;
         }
 
-        // Generate Main code
-        ImmutableArray<LowLevelOperation> entryPoint;
-        int entryPointLocalCount;
-        {
-            var visitor = new Visitor<TNumber>(context, option, constTable, operatorLabels, null, variableIndices);
-            visitor.Generate(op);
-            entryPoint = visitor.Operations.ToImmutableArray();
-            entryPointLocalCount = visitor.LocalCount;
-        }
+        return userDefinedOperators.DrainToImmutable();
+    }
 
-        // Assert all variable indicies are consecutive
+    private static ImmutableArray<string?> CreateVariableNamesByIndex(IReadOnlyDictionary<ValueBox<string>, int> variableIndices)
+    {
+        // Assert all variable indices are consecutive.
         Debug.Assert(variableIndices.Select(pair => pair.Value).Order().SequenceEqual(Enumerable.Range(0, variableIndices.Count)));
 
-        return new LowLevelModule<TNumber>(entryPoint,
-                                           entryPointLocalCount,
-                                           constTable.ToImmutableArray(),
-                                           userDefinedOperators.DrainToImmutable(),
-                                           variableIndices.OrderBy(pair => pair.Value).Select(pair => pair.Key.Value).ToImmutableArray());
+        return variableIndices.OrderBy(pair => pair.Value).Select(pair => pair.Key.Value).ToImmutableArray();
     }
 
     private sealed class Visitor<TNumber> : IOperatorVisitor
         where TNumber : IBinaryInteger<TNumber>, ISignedNumber<TNumber>
     {
-        private const int OperatorBeginLabel = 0;
-
-        private readonly CompilationContext context;
         private readonly LowLevelCodeGenerationOption option;
         private readonly List<TNumber> constTable;
         private readonly Dictionary<OperatorDefinition, int> operatorLabels;
@@ -74,9 +132,11 @@ public static class LowLevelCodeGenerator
         private readonly Dictionary<int, int> localIndices = [];
 
         private List<LowLevelOperation> list = [];
-        private int nextLabel = OperatorBeginLabel;
+        private int nextLabel = 0;
         private int stackSize = 0;
         private int maxStackSize = 0;
+        private bool usesArray = false;
+        private bool usesIOService = false;
 
         public List<LowLevelOperation> Operations => list;
 
@@ -99,9 +159,16 @@ public static class LowLevelCodeGenerator
 
         public int LocalCount => localIndices.Count;
 
-        public Visitor(CompilationContext context, LowLevelCodeGenerationOption option, List<TNumber> constTable, Dictionary<OperatorDefinition, int> operatorLabels, OperatorDefinition? definition, Dictionary<ValueBox<string>, int> variableIndices)
+        public bool UsesArray => usesArray;
+
+        public bool UsesIOService => usesIOService;
+
+        public Visitor(LowLevelCodeGenerationOption option,
+                       List<TNumber> constTable,
+                       Dictionary<OperatorDefinition, int> operatorLabels,
+                       OperatorDefinition? definition,
+                       Dictionary<ValueBox<string>, int> variableIndices)
         {
-            this.context = context ?? throw new ArgumentNullException(nameof(context));
             this.option = option ?? throw new ArgumentNullException(nameof(option));
             this.constTable = constTable ?? throw new ArgumentNullException(nameof(constTable));
             this.operatorLabels = operatorLabels ?? throw new ArgumentNullException(nameof(operatorLabels));
@@ -111,10 +178,6 @@ public static class LowLevelCodeGenerator
 
         public void Generate(IOperator op)
         {
-            // Add lavel at begin
-            Debug.Assert(nextLabel == OperatorBeginLabel);
-            AddOperation(new LowLevelOperation(Opcode.Lavel, nextLabel++));
-
             if (definition == null)
             {
                 // Generate Main code
@@ -249,13 +312,11 @@ public static class LowLevelCodeGenerator
                 case Opcode.LoadArg:
                 case Opcode.LoadLocal:
                 case Opcode.LoadVariable:
-                case Opcode.Input:
                     StackSize++;
                     break;
                 case Opcode.Pop:
                 case Opcode.StoreArg:
                 case Opcode.StoreLocal:
-                case Opcode.StoreArrayElement:
                 case Opcode.Add:
                 case Opcode.Sub:
                 case Opcode.Mult:
@@ -270,10 +331,25 @@ public static class LowLevelCodeGenerator
                     StackSize--;
                     break;
                 case Opcode.StoreVariable:
-                case Opcode.LoadArrayElement:
-                case Opcode.PrintChar:
                 case Opcode.Goto:
+                case Opcode.TailCallUnresolved:
                     // Stacksize will not change
+                    break;
+                case Opcode.LoadArrayElement:
+                    // Stacksize will not change
+                    usesArray = true;
+                    break;
+                case Opcode.StoreArrayElement:
+                    StackSize--;
+                    usesArray = true;
+                    break;
+                case Opcode.Input:
+                    StackSize++;
+                    usesIOService = true;
+                    break;
+                case Opcode.PrintChar:
+                    // Stacksize will not change
+                    usesIOService = true;
                     break;
                 case Opcode.GotoIfEqual:
                 case Opcode.GotoIfNotEqual:
@@ -283,12 +359,16 @@ public static class LowLevelCodeGenerator
                 case Opcode.GotoIfGreaterThanOrEqual:
                     StackSize -= 2;
                     break;
-                case Opcode.Call:
-                    // The call visitor updates the stack size using the operator definition.
-                    break;
                 case Opcode.Lavel:
                     // Do nothing
                     break;
+                case Opcode.CallUnresolved:
+                    // The call visitor updates the stack size using the operator definition.
+                    break;
+                case Opcode.Call:
+                case Opcode.CallJit:
+                case Opcode.TailCall:
+                case Opcode.TailCallJit:
                 default:
                     Debug.Assert(false);
                     break;
@@ -597,10 +677,9 @@ public static class LowLevelCodeGenerator
 
             int savedStackSize = StackSize;
             op.IfFalse.Accept(this);
-            // Always jump over the true branch after evaluating the false branch. A trailing
-            // Goto inside the false branch does not necessarily mean every false-branch path
-            // has left the current control flow. It may belong to a nested conditional or
-            // a tail-call path only. Emitting this jump is harmless when it is unreachable.
+            // Always jump over the true branch after evaluating the false branch.
+            // A trailing jump may belong to a nested conditional, so other paths
+            // could still fall through into the true branch.
             AddOperation(new LowLevelOperation(Opcode.Goto, endLabel));
             AddOperation(new LowLevelOperation(Opcode.Lavel, ifTrueLabel));
             StackSize = savedStackSize;
@@ -623,7 +702,7 @@ public static class LowLevelCodeGenerator
                 op.Operands[i].Accept(this);
             }
 
-            if (IsReplaceableWithJump(op))
+            if (IsSelfTailCall(op))
             {
                 for (int i = op.Operands.Length - 1; i >= 0; i--)
                 {
@@ -631,7 +710,7 @@ public static class LowLevelCodeGenerator
                     AddOperation(new LowLevelOperation(Opcode.StoreArg, GetArgumentAddress(definition.NumOperands, i)));
                 }
 
-                AddOperation(new LowLevelOperation(Opcode.Goto, OperatorBeginLabel));
+                AddOperation(new LowLevelOperation(Opcode.TailCallUnresolved, operatorLabels[op.Definition]));
 
                 // If we eliminate tail-call, there are no values left in the stack.
                 // We treat as if there are one returning value in the stack.
@@ -639,7 +718,7 @@ public static class LowLevelCodeGenerator
             }
             else
             {
-                AddOperation(new LowLevelOperation(Opcode.Call, operatorLabels[op.Definition]));
+                AddOperation(new LowLevelOperation(Opcode.CallUnresolved, operatorLabels[op.Definition]));
 
                 // Normally AddOperation updates the stack size.
                 // For calls, do it here because the operator definition is already available.
@@ -647,7 +726,7 @@ public static class LowLevelCodeGenerator
             }
         }
 
-        private bool IsReplaceableWithJump(UserDefinedOperator op)
+        private bool IsSelfTailCall(UserDefinedOperator op)
         {
             return definition == op.Definition && (op.IsTailCall ?? false);
         }
